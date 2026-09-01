@@ -42,25 +42,25 @@ public class BallMove : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.W))
         {
-            ballbody.AddForce(new Vector3(0,0,60), ForceMode.Impulse);
+            ballbody.AddForce(transform.forward * 8f, ForceMode.Impulse);
 
 
         }
         if (Input.GetKeyDown(KeyCode.S))
         {
-            ballbody.AddForce(new Vector3(0, 0, -60), ForceMode.Impulse);
+            ballbody.AddForce(-transform.forward * 8f, ForceMode.Impulse);
 
 
         }
         if (Input.GetKeyDown(KeyCode.A))
         {
-            ballbody.AddForce(new Vector3(-60, 0, 0), ForceMode.Impulse);
+            ballbody.AddForce(-transform.right * 8f, ForceMode.Impulse);
 
 
         }
         if (Input.GetKeyDown(KeyCode.D))
         {
-            ballbody.AddForce(new Vector3(60, 0, 0), ForceMode.Impulse);
+            ballbody.AddForce(transform.right * 8f, ForceMode.Impulse);
 
 
         }
