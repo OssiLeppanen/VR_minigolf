@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &8929646788776154640
+--- !u!1001 &162840364249059805
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: e240c88e1a2e7bd4292a0b92b3fcbaca, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.465
+      value: -13.365
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e240c88e1a2e7bd4292a0b92b3fcbaca, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.991
+      value: 6.957
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e240c88e1a2e7bd4292a0b92b3fcbaca, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -17.552
+      value: -17.696
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e240c88e1a2e7bd4292a0b92b3fcbaca, type: 3}
       propertyPath: m_LocalRotation.w
@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: e240c88e1a2e7bd4292a0b92b3fcbaca, type: 3}
       propertyPath: m_Name
-      value: golfmaila
+      value: golfmaila 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -58,45 +58,23 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e240c88e1a2e7bd4292a0b92b3fcbaca, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9123433364365473779}
+      addedObject: {fileID: 2795360741146322011}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e240c88e1a2e7bd4292a0b92b3fcbaca, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3514689286781528818}
+      addedObject: {fileID: 8622744899375718756}
   m_SourcePrefab: {fileID: 100100000, guid: e240c88e1a2e7bd4292a0b92b3fcbaca, type: 3}
---- !u!1 &8587541644708473665 stripped
+--- !u!1 &1045943022747135116 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e240c88e1a2e7bd4292a0b92b3fcbaca, type: 3}
-  m_PrefabInstance: {fileID: 8929646788776154640}
+  m_PrefabInstance: {fileID: 162840364249059805}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &9123433364365473779
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8587541644708473665}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4428813226034880761, guid: e240c88e1a2e7bd4292a0b92b3fcbaca, type: 3}
---- !u!54 &3514689286781528818
+--- !u!54 &2795360741146322011
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8587541644708473665}
+  m_GameObject: {fileID: 1045943022747135116}
   serializedVersion: 5
   m_Mass: 1
   m_LinearDamping: 0
@@ -112,8 +90,29 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &8622744899375718756
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045943022747135116}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0011373219, y: 0.006244406, z: 0.00028064262}
+  m_Center: {x: 0, y: 0.00092448347, z: -0.00304858}
