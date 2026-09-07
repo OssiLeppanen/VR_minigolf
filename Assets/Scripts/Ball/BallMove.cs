@@ -8,11 +8,10 @@ public class BallMove : MonoBehaviour
    static public float xforce;
    static public float yforce;
    static public float zforce;
-    public Vector3 clubForce;
 
     public Vector3 ballVelocity = new Vector3 (0,0,0);
 
-    static bool clubHit = true;
+    static public bool clubHit = true;
  
  
 
@@ -26,20 +25,14 @@ public class BallMove : MonoBehaviour
     void Update()
     {
         ballVelocity = ballbody.linearVelocity;
-        clubForce = new Vector3(xforce, yforce, zforce);
+     
 
         if(clubHit)
         {
-
+            ballbody.AddForce(transform.forward * ClubHit.clubForce * 1000, ForceMode.Impulse);
+            clubHit = false;
         }
-   
-
-        if (Input.GetKey(KeyCode.Space))
-        {
-            ballbody.AddForce(clubForce, ForceMode.Force);
-
-
-        }
+                
         if (Input.GetKeyDown(KeyCode.W))
         {
             ballbody.AddForce(transform.forward * 8f, ForceMode.Impulse);
