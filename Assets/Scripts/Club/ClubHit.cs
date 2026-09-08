@@ -1,46 +1,59 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class ClubHit : MonoBehaviour
 {
-    private GameObject ballo;
     private Vector3 previousPosition;
     private Vector3 currentVelocity;
 
-    public static float clubForce;
+    [SerializeField] private Collider clubCollider;
+    private Rigidbody clubBody;
 
-    float cooldown;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         previousPosition = transform.position;
+        clubBody = GetComponentInParent<Rigidbody>();
     }
 
-    // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
-        // Calculate velocity vector: change in position divided by change in time
-        currentVelocity = (transform.position - previousPosition) / Time.deltaTime;
-
-        // Save current position for the next frame
-        previousPosition = transform.position;
-
-      
+        currentVelocity = (clubBody.position - previousPosition) / Time.fixedDeltaTime;
+        previousPosition = clubBody.position;
     }
 
-    // Tarkistetaan pistimen osumat (other antaa tiedot mihin törmätty)
-    private void OnTriggerEnter(Collider other)
+    private void OnCollisionEnter(Collision collision)
     {
+        BallMove ball = collision.gameObject.GetComponent<BallMove>();
 
-        // jos löytyy suckable componentti niin edetää
-        if (other.GetComponent<BallMove>() != null)
+        if (ball != null)
         {
-            print("MOI");
-            clubForce = currentVelocity.magnitude;
-            BallMove.clubHit = true;
-            print(clubForce);
+            Debug.Log("MOI");
 
+            // Hit the ball
+            ball.Hit(currentVelocity);
 
+            // Get the ball collider
+            Collider ballCollider = collision.collider;
+
+            // Ignore collision for 2 seconds
+            Physics.IgnoreCollision(clubCollider, ballCollider, true);
+
+            // Turn collision back on after 2 seconds
+            Invoke(nameof(EnableCollision), 2f);
+
+            // Store which ball we ignored
+            ignoredBallCollider = ballCollider;
+        }
+    }
+
+    private Collider ignoredBallCollider;
+
+    private void EnableCollision()
+    {
+        if (ignoredBallCollider != null)
+        {
+            Physics.IgnoreCollision(clubCollider, ignoredBallCollider, false);
+            ignoredBallCollider = null;
         }
     }
 }

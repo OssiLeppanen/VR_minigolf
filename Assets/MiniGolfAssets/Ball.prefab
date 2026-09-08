@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 9038286358907202654}
   - component: {fileID: 7795434342800099530}
   - component: {fileID: 1628042789428181018}
-  - component: {fileID: 581605307650244626}
   m_Layer: 0
   m_Name: Ball
   m_TagString: Untagged
@@ -110,7 +109,7 @@ SphereCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 0.5
@@ -155,26 +154,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallMove
   ballbody: {fileID: 7795434342800099530}
-  clubForce: {x: 0, y: 1, z: 0}
   ballVelocity: {x: 0, y: 0, z: 0}
---- !u!135 &581605307650244626
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 499926311556808475}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
