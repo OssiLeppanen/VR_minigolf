@@ -11,19 +11,24 @@ public class ClubHit : MonoBehaviour
 
     void Start()
     {
+        Debug.Log("Start");
         previousPosition = transform.position;
         clubBody = GetComponentInParent<Rigidbody>();
     }
 
     void FixedUpdate()
-    {
+    { 
+        //clubBody.MovePosition(transform.parent.position);
         currentVelocity = (clubBody.position - previousPosition) / Time.fixedDeltaTime;
         previousPosition = clubBody.position;
     }
 
     private void OnCollisionEnter(Collision collision)
     {
+        Debug.Log("MOI3");
+
         BallMove ball = collision.gameObject.GetComponent<BallMove>();
+       
 
         if (ball != null)
         {

@@ -153,5 +153,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 321e2422a2b038d4d8e43190f0967d2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallMove
-  ballbody: {fileID: 7795434342800099530}
   ballVelocity: {x: 0, y: 0, z: 0}

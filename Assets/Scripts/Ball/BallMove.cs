@@ -16,33 +16,16 @@ public class BallMove : MonoBehaviour
     {
         ballVelocity = ballbody.linearVelocity;
 
-        if (Input.GetKeyDown(KeyCode.W))
-        {
-            ballbody.AddForce(transform.forward * 8f, ForceMode.Impulse);
-        }
-
-        if (Input.GetKeyDown(KeyCode.S))
-        {
-            ballbody.AddForce(-transform.forward * 8f, ForceMode.Impulse);
-        }
-
-        if (Input.GetKeyDown(KeyCode.A))
-        {
-            ballbody.AddForce(-transform.right * 8f, ForceMode.Impulse);
-        }
-
-        if (Input.GetKeyDown(KeyCode.D))
-        {
-            ballbody.AddForce(transform.right * 8f, ForceMode.Impulse);
-        }
     }
 
     public void Hit(Vector3 clubVelocity)
     {
         float force = clubVelocity.magnitude;
 
-        ballbody.AddForce(clubVelocity.normalized * force * 1f, ForceMode.Impulse);
+        ballbody.AddForce(clubVelocity.normalized * force * 10f, ForceMode.Impulse);
 
         Debug.Log("Club force: " + force);
+        Debug.Log("Club velocity: " + clubVelocity.normalized);
+        print(force);
     }
 }
