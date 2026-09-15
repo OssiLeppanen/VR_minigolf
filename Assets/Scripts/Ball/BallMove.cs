@@ -36,5 +36,5 @@ public class BallMove : MonoBehaviour
         ballbody.linearVelocity = direction * speed;
     }
 
-
+   
 }

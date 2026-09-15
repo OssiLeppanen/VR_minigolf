@@ -25,14 +25,14 @@ public class ClubHit : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("MOI3");
+        //Debug.Log("MOI3");
 
         BallMove ball = collision.gameObject.GetComponent<BallMove>();
 
 
         if (ball != null)
         {
-            Debug.Log("MOI");
+            //Debug.Log("MOI");
 
             // Hit the ball
             ball.Hit(currentVelocity);
