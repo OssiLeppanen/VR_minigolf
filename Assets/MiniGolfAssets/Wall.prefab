@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2981772683424655691}
   - component: {fileID: 2397524314361714689}
   - component: {fileID: 7761084805046133390}
+  - component: {fileID: -5205812478918355343}
   m_Layer: 0
   m_Name: Wall
   m_TagString: Untagged
@@ -112,3 +113,15 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-5205812478918355343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5079176512738987829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf9020a6589ece9468ea5181d74a36d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WallBounce

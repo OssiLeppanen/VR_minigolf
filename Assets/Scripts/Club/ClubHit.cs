@@ -1,7 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections;
-using System.Runtime.CompilerServices;
 
 public class ClubHit : MonoBehaviour
 {
@@ -10,8 +9,6 @@ public class ClubHit : MonoBehaviour
     Ray ray;
     [SerializeField] private Collider clubCollider;
     private Rigidbody clubBody;
-    private Rigidbody clubHeadBody;
-
 
     void Start()
     {
@@ -19,7 +16,6 @@ public class ClubHit : MonoBehaviour
         previousPosition = transform.position;
         clubBody = GetComponentInParent<Rigidbody>();
         ray = new Ray(clubBody.position, -transform.forward * 10f);
-        clubHeadBody = GetComponent<Rigidbody>();
     }
 
     void FixedUpdate()
@@ -30,7 +26,7 @@ public class ClubHit : MonoBehaviour
 
         RaycastHit hit;
         // Sweep 10 units forward along transform.forward
-        if (clubHeadBody.SweepTest(-transform.forward, out hit, 1f))
+        if (clubBody.SweepTest(-transform.forward, out hit, 10f))
         {
             Debug.Log("Hit: " + hit.collider.name + " at distance: " + hit.distance);
             if (hit.collider.GetComponent<SphereCollider>())
@@ -38,22 +34,21 @@ public class ClubHit : MonoBehaviour
                 Debug.Log("Hit balls");
             }
 
-        } // ei jostai syystä toimi?
+        }
 
-        //if (Physics.Raycast(clubBody.transform.position, -clubBody.transform.forward * 10, out RaycastHit hit2, 10f))
-        //{
-        //    Debug.Log("Hit: " + hit2.collider.name + " at distance: " + hit2.distance);
+        ////if (Physics.Raycast(clubBody.transform.position, -clubBody.transform.forward * 10, out RaycastHit hit2, 10f))
+        ////{
+        ////    //Debug.Log("Hit: " + hit2.collider.name + " at distance: " + hit2.distance);
 
-        //    if (hit2.collider.GetComponent<SphereCollider>())
-        //    {
-        //        BallMove ball = hit2.rigidbody.GetComponent<BallMove>();
-        //        ball.Hit(currentVelocity);
-        //    }
-       /* }*/ // Toimii mut silti ehkä kiinni transform
+        ////    if (hit2.collider.GetComponent<SphereCollider>())
+        ////    {
+
+        ////    }
+        ////}
 
 
         //Debug.DrawLine(clubBody.transform.position, -clubBody.transform.forward * 10);
-        //Debug.DrawRay(clubBody.transform.position, -clubBody.transform.forward * 10);
+        Debug.DrawRay(clubBody.transform.position, -clubBody.transform.forward * 10);
 
     }
 
@@ -93,9 +88,7 @@ public class ClubHit : MonoBehaviour
 
     }
 
-
 }
-
 
 
 

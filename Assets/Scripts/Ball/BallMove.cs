@@ -40,7 +40,8 @@ public class BallMove : MonoBehaviour
         float force = clubVelocity.magnitude;
 
         ballbody.AddForce(clubVelocity.normalized * force * 10f, ForceMode.Impulse);
-
+        //Time.timeScale = 0f;
+        print(clubVelocity.normalized);
     }
 
     public void Bounce(Vector3 direction, float speed)
