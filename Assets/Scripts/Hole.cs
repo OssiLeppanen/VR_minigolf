@@ -1,3 +1,6 @@
+using System.Collections;
+using Unity.VisualScripting;
+using Unity.XR.CoreUtils;
 using UnityEditor;
 using UnityEngine;
 
@@ -19,12 +22,44 @@ public class Hole : MonoBehaviour
         
     }
 
+    IEnumerator UnfreezeBall()
+    {
+        yield return new WaitForSeconds(1);
+        BallMove.ballbody.freezeRotation = false;
+    }
+
+    // TODO: tästä sekunnin coroutine
+    private void ChangeLevels()
+    {
+        BallInfo.CurrentLevel++;
+
+        string level = "Level_" + BallInfo.CurrentLevel;
+
+        GameObject nextLevel = GameObject.Find(level);
+
+        if (nextLevel != null)
+        {
+            // Hakee seuraavan kentän starting pointin kunhan se on ekana
+            Transform startPoint = nextLevel.transform.GetChild(0);
+
+            // Pallo menee sen päälle
+            BallInfo.Ball.transform.position = 
+                new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
+
+            // Pallo oikein päi
+            BallInfo.Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
+
+            StartCoroutine(UnfreezeBall());
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Ball"))
         {
-            print("ab");
+            BallMove.ballbody.freezeRotation = true;
             confetti.Play();
+            ChangeLevels();
         }
     }
 }

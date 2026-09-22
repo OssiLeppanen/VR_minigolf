@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class BallMove : MonoBehaviour
 {
-    private Rigidbody ballbody;
+    public static Rigidbody ballbody;
 
     public Vector3 ballVelocity;
 
