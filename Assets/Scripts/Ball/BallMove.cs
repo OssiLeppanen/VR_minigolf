@@ -17,7 +17,22 @@ public class BallMove : MonoBehaviour
     void FixedUpdate()
     {
         ballVelocity = ballbody.linearVelocity;
-        
+
+        //if (Input.GetKeyDown(KeyCode.W))
+        //{
+        //    ballbody.AddForce(transform.forward * 2f, ForceMode.Impulse);
+
+
+        //}
+        //if (Input.GetKeyDown(KeyCode.S))
+        //{
+        //    ballbody.AddForce(-transform.forward * 2f, ForceMode.Impulse);
+
+
+        //}
+
+
+
     }
 
     public void Hit(Vector3 clubVelocity)
@@ -26,8 +41,6 @@ public class BallMove : MonoBehaviour
 
         ballbody.AddForce(clubVelocity.normalized * force * 10f, ForceMode.Impulse);
 
-        //Debug.Log("Club force: " + force);
-        //Debug.Log("Club velocity: " + clubVelocity.normalized);
     }
 
     public void Bounce(Vector3 direction, float speed)

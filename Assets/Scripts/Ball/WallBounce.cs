@@ -29,7 +29,6 @@ public class WallBounce : MonoBehaviour
 
             // Hit the ball
             ball.Bounce(direction,speed);
-            Debug.Log(direction);
 
         }
     }
