@@ -22,7 +22,7 @@ public class Hole : MonoBehaviour
         
     }
 
-    IEnumerator UnfreezeBall()
+    public static IEnumerator UnfreezeBall()
     {
         yield return new WaitForSeconds(1);
         BallMove.ballbody.freezeRotation = false;
@@ -30,6 +30,8 @@ public class Hole : MonoBehaviour
 
     IEnumerator ChangeLevels()
     {
+        // todo: lyönnit = 0
+
         BallInfo.CurrentLevel++;
 
         string level = "Level_" + BallInfo.CurrentLevel;
