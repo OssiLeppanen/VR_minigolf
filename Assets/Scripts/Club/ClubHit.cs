@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections;
 
 public class ClubHit : MonoBehaviour
 {
@@ -8,12 +10,12 @@ public class ClubHit : MonoBehaviour
     [SerializeField] private Collider clubCollider;
     private Rigidbody clubBody;
 
-
     void Start()
     {
         Debug.Log("Start");
         previousPosition = transform.position;
         clubBody = GetComponentInParent<Rigidbody>();
+
     }
 
     void FixedUpdate()
@@ -32,13 +34,35 @@ public class ClubHit : MonoBehaviour
 
         if (ball != null)
         {
-            //Debug.Log("MOI");
+            Debug.Log("MOI");
 
             // Hit the ball
             ball.Hit(currentVelocity);
+ 
 
 
+            StartCoroutine(waiter());
 
         }
+
+
+
     }
+
+    IEnumerator waiter()
+    {
+
+        clubBody.detectCollisions = false;
+
+        //Wait for 2 seconds
+        yield return new WaitForSeconds(2);
+
+        clubBody.detectCollisions = true;
+
+
+    }
+
 }
+
+
+
