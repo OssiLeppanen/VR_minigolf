@@ -28,14 +28,15 @@ public class Hole : MonoBehaviour
         BallMove.ballbody.freezeRotation = false;
     }
 
-    // TODO: tästä sekunnin coroutine
-    private void ChangeLevels()
+    IEnumerator ChangeLevels()
     {
         BallInfo.CurrentLevel++;
 
         string level = "Level_" + BallInfo.CurrentLevel;
 
         GameObject nextLevel = GameObject.Find(level);
+
+        yield return new WaitForSeconds(3);
 
         if (nextLevel != null)
         {
@@ -59,7 +60,7 @@ public class Hole : MonoBehaviour
         {
             BallMove.ballbody.freezeRotation = true;
             confetti.Play();
-            ChangeLevels();
+            StartCoroutine(ChangeLevels());
         }
     }
 }
