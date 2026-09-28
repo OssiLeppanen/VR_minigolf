@@ -20,6 +20,12 @@ public class BallInfo : MonoBehaviour
 
     void Update()
     {
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            resetBall();
+        }
+
         // Keep looking for the controller until we find it
         if (!leftHand.isValid)
         {
@@ -32,9 +38,7 @@ public class BallInfo : MonoBehaviour
             bool xPressed;
             bool yPressed;
 
-            if (leftHand.TryGetFeatureValue(
-                CommonUsages.primaryButton,
-                out xPressed))
+            if (leftHand.TryGetFeatureValue(CommonUsages.primaryButton, out xPressed))
             {
                 if (xPressed)
                 {
@@ -42,9 +46,7 @@ public class BallInfo : MonoBehaviour
                     resetBall();
                 }
             }
-            if (leftHand.TryGetFeatureValue(
-    CommonUsages.secondaryButton,
-    out yPressed))
+            if (leftHand.TryGetFeatureValue(CommonUsages.secondaryButton, out yPressed))
             {
                 if (yPressed)
                 {
@@ -54,9 +56,34 @@ public class BallInfo : MonoBehaviour
             }
         }
     }
-
-
     IEnumerator OutOfBounds()
+    {
+        // atm kentän alkuun myöhemmin lyönnistä lähteneeseen kohtaan
+        string level = "Level_" + BallInfo.CurrentLevel;
+
+        GameObject Level = GameObject.Find(level);
+
+        yield return new WaitForSeconds(3);
+
+        if (Level != null)
+        {
+
+            BallMove.ballbody.freezeRotation = true;
+
+            Transform startPoint = Level.transform.GetChild(0);
+
+            // Pallo menee sen päälle
+            Ball.transform.position =
+                new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
+
+            // Pallo oikein päi
+            Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
+
+            StartCoroutine(Hole.UnfreezeBall());
+        }
+    }
+
+    IEnumerator OutOfBoundsLevelStart()
     {
         // atm kentän alkuun myöhemmin lyönnistä lähteneeseen kohtaan
         string level = "Level_" + BallInfo.CurrentLevel;
@@ -85,7 +112,7 @@ public class BallInfo : MonoBehaviour
 
     private void resetBall()
     {
-        CurrentLevel = 2;
+        CurrentLevel = 1;
 
         // atm kentän alkuun myöhemmin lyönnistä lähteneeseen kohtaan
         string level = "Level_" + BallInfo.CurrentLevel;
@@ -97,11 +124,14 @@ public class BallInfo : MonoBehaviour
 
             BallMove.ballbody.freezeRotation = true;
 
+            BallMove.ballbody.linearVelocity = Vector3.zero;
+            BallMove.ballbody.angularVelocity = Vector3.zero;
+
             Transform startPoint = Level.transform.GetChild(0);
 
             // Pallo menee sen päälle
             Ball.transform.position =
-                new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
+               new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z + 1.0f);
 
             // Pallo oikein päi
             Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
