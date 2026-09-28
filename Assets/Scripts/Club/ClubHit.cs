@@ -24,27 +24,6 @@ public class ClubHit : MonoBehaviour
         currentVelocity = (clubBody.position - previousPosition) / Time.fixedDeltaTime;
         previousPosition = clubBody.position;
 
-        RaycastHit hit;
-        // Sweep 10 units forward along transform.forward
-        if (clubBody.SweepTest(-transform.forward, out hit, 10f))
-        {
-            Debug.Log("Hit: " + hit.collider.name + " at distance: " + hit.distance);
-            if (hit.collider.GetComponent<SphereCollider>())
-            {
-                Debug.Log("Hit balls");
-            }
-
-        }
-
-        ////if (Physics.Raycast(clubBody.transform.position, -clubBody.transform.forward * 10, out RaycastHit hit2, 10f))
-        ////{
-        ////    //Debug.Log("Hit: " + hit2.collider.name + " at distance: " + hit2.distance);
-
-        ////    if (hit2.collider.GetComponent<SphereCollider>())
-        ////    {
-
-        ////    }
-        ////}
 
 
         //Debug.DrawLine(clubBody.transform.position, -clubBody.transform.forward * 10);
