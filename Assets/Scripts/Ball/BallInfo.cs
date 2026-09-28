@@ -10,6 +10,8 @@ public class BallInfo : MonoBehaviour
 
     public static GameObject Ball;
 
+    public static int CurrentHits = 0;
+
     private InputDevice leftHand;
     void Start()
     {
@@ -55,6 +57,8 @@ public class BallInfo : MonoBehaviour
                 }
             }
         }
+
+        print("Current hits: " + CurrentHits);
     }
     IEnumerator OutOfBounds()
     {

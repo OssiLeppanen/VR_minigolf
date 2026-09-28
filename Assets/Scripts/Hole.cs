@@ -42,6 +42,9 @@ public class Hole : MonoBehaviour
 
         if (nextLevel != null)
         {
+            // Lyönnit nollaa
+            BallInfo.CurrentHits = 0;
+
             // Hakee seuraavan kentän starting pointin kunhan se on ekana
             Transform startPoint = nextLevel.transform.GetChild(0);
 
