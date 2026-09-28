@@ -22,17 +22,22 @@ public class BallMove : MonoBehaviour
     {
         ballVelocity = ballbody.linearVelocity;
 
-        print(ballVelocity.magnitude);
-
         if (Input.GetKeyDown(KeyCode.Space))
         {
             ballbody.AddForce(new Vector3(1.5f, 0.0f, 0.0f).normalized * 10f, ForceMode.Impulse);
+        }
+
+        if (Input.GetKeyDown(KeyCode.W))
+        {
+            ballbody.AddForce(new Vector3(1.5f, 1.0f, 1.0f).normalized * 10f, ForceMode.Impulse);
         }
 
         // Kitka
         ballbody.AddForce(-ballVelocity.normalized * 0.75f);
 
         CheckBallStop();
+
+        print(currentBallPos);
     }
 
     public void Hit(Vector3 clubVelocity)

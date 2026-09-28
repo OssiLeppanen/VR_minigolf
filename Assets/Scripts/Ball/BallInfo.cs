@@ -58,29 +58,22 @@ public class BallInfo : MonoBehaviour
     }
     IEnumerator OutOfBounds()
     {
-        // atm kentän alkuun myöhemmin lyönnistä lähteneeseen kohtaan
-        string level = "Level_" + BallInfo.CurrentLevel;
-
-        GameObject Level = GameObject.Find(level);
 
         yield return new WaitForSeconds(3);
 
-        if (Level != null)
-        {
+        BallMove.ballbody.freezeRotation = true;
 
-            BallMove.ballbody.freezeRotation = true;
-
-            Transform startPoint = Level.transform.GetChild(0);
+        BallMove.ballbody.linearVelocity = Vector3.zero;
+        BallMove.ballbody.angularVelocity = Vector3.zero;
 
             // Pallo menee sen päälle
-            Ball.transform.position =
-                new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
+        Ball.transform.position = BallMove.currentBallPos;
 
             // Pallo oikein päi
-            Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
+        Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
 
-            StartCoroutine(Hole.UnfreezeBall());
-        }
+        StartCoroutine(Hole.UnfreezeBall());
+       
     }
 
     IEnumerator OutOfBoundsLevelStart()
@@ -114,7 +107,6 @@ public class BallInfo : MonoBehaviour
     {
         CurrentLevel = 1;
 
-        // atm kentän alkuun myöhemmin lyönnistä lähteneeseen kohtaan
         string level = "Level_" + BallInfo.CurrentLevel;
 
         GameObject Level = GameObject.Find(level);
@@ -131,7 +123,7 @@ public class BallInfo : MonoBehaviour
 
             // Pallo menee sen päälle
             Ball.transform.position =
-               new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z + 1.0f);
+               new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
 
             // Pallo oikein päi
             Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);

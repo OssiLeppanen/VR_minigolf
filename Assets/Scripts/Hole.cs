@@ -49,6 +49,10 @@ public class Hole : MonoBehaviour
             BallInfo.Ball.transform.position = 
                 new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
 
+            // uus tallennettu positio oob varten
+            BallMove.currentBallPos = 
+                new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
+
             // Pallo oikein päi
             BallInfo.Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
 
