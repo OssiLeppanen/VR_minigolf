@@ -15,19 +15,19 @@ public class ClubHit : MonoBehaviour
         Debug.Log("Start");
         previousPosition = transform.position;
         clubBody = GetComponentInParent<Rigidbody>();
-        ray = new Ray(clubBody.position, -transform.forward * 10f);
+        //ray = new Ray(clubBody.position, -transform.forward * 10f);
     }
 
     void FixedUpdate()
     {
-        clubBody.MovePosition(transform.parent.position * Time.fixedDeltaTime);
+        //clubBody.MovePosition(transform.parent.position * Time.fixedDeltaTime);
         currentVelocity = (clubBody.position - previousPosition) / Time.fixedDeltaTime;
         previousPosition = clubBody.position;
 
 
 
-        //Debug.DrawLine(clubBody.transform.position, -clubBody.transform.forward * 10);
-        Debug.DrawRay(clubBody.transform.position, -clubBody.transform.forward * 10);
+        ////Debug.DrawLine(clubBody.transform.position, -clubBody.transform.forward * 10);
+        //Debug.DrawRay(clubBody.transform.position, -clubBody.transform.forward * 10);
 
     }
 
@@ -46,7 +46,7 @@ public class ClubHit : MonoBehaviour
 
 
 
-            //StartCoroutine(waiter());
+            StartCoroutine(waiter());
 
         }
 
