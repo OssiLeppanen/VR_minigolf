@@ -11,6 +11,6 @@ public class Spinnerwheel : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        transform.Rotate(0f, 50.0f * Time.deltaTime, 0f);
     }
 }
