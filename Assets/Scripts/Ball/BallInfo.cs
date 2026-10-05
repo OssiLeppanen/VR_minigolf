@@ -15,6 +15,8 @@ public class BallInfo : MonoBehaviour
     private bool leftSide = true;
 
     private InputDevice leftHand;
+
+    private InputDevice rightHand;
     void Start()
     {
         Ball = this.gameObject;
@@ -41,11 +43,14 @@ public class BallInfo : MonoBehaviour
             movePlayer();
         }
 
-        // Keep looking for the controller until we find it
         if (!leftHand.isValid)
         {
-            //print("ei");
             leftHand = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+        }
+
+        if (!rightHand.isValid)
+        {
+            rightHand = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
         }
 
         if (leftHand.isValid)
@@ -69,18 +74,42 @@ public class BallInfo : MonoBehaviour
                 }
             }
 
-            // Vaihtaa pelaajan puolta tatilla
+            // vasen tatti to be used
             if (leftHand.TryGetFeatureValue(CommonUsages.primary2DAxisClick, out stickPressed))
             {
                 if (stickPressed)
+                {
+
+                }
+            }
+        }
+
+        // oikee käsi
+        if (rightHand.isValid)
+        {
+            bool aPressed;
+            bool bPressed;
+
+            if (rightHand.TryGetFeatureValue(CommonUsages.primaryButton, out aPressed))
+            {
+                if (aPressed)
+                {
+                    resetBall();
+                }
+            }
+            if (rightHand.TryGetFeatureValue(CommonUsages.secondaryButton, out bPressed))
+            {
+                if (bPressed)
                 {
                     leftSide = !leftSide;
                     movePlayer();
                 }
             }
+
         }
 
         print("Current hits: " + CurrentHits);
+
     }
     IEnumerator OutOfBounds()
     {
@@ -137,12 +166,12 @@ public class BallInfo : MonoBehaviour
         if(leftSide)
         {
             Player.transform.position =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z + 0.5f);
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z + 1.0f);
         }
         else
         {
             Player.transform.position =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z - 0.5f);
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z - 1.0f);
         }
 
 
