@@ -2,6 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections;
 
+// vaiha grabi trigger viaks projekti asetus
 public class ClubHit : MonoBehaviour
 {
     private Vector3 previousPosition;

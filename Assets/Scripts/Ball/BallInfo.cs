@@ -94,7 +94,7 @@ public class BallInfo : MonoBehaviour
             {
                 if (aPressed)
                 {
-                    resetBall();
+                    getClub();
                 }
             }
             if (rightHand.TryGetFeatureValue(CommonUsages.secondaryButton, out bPressed))
@@ -166,17 +166,31 @@ public class BallInfo : MonoBehaviour
         if(leftSide)
         {
             Player.transform.position =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z + 1.0f);
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z);
         }
         else
         {
             Player.transform.position =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z - 1.0f);
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z - 2.0f);
         }
 
 
 
         Player.transform.rotation = Quaternion.Euler(0, 0, 0);
+    }
+
+    private void getClub()
+    {
+        GameObject club = GameObject.Find("golfmaila");
+
+        Rigidbody mailarb = club.GetComponent<Rigidbody>();
+
+        club.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
+        mailarb.linearVelocity = Vector3.zero;
+        mailarb.angularVelocity = Vector3.zero;
+
+        club.transform.position =
+            new Vector3(BallMove.ballbody.position.x + 0.1f, BallMove.ballbody.position.y, BallMove.ballbody.position.z + 0.5f);
     }
 
     private void resetBall()
