@@ -12,6 +12,8 @@ public class BallInfo : MonoBehaviour
 
     public static int CurrentHits = 0;
 
+    private bool leftSide = true;
+
     private InputDevice leftHand;
     void Start()
     {
@@ -28,6 +30,17 @@ public class BallInfo : MonoBehaviour
             resetBall();
         }
 
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            movePlayer();
+        }
+
+        if (Input.GetKeyDown(KeyCode.N))
+        {
+            leftSide = !leftSide;
+            movePlayer();
+        }
+
         // Keep looking for the controller until we find it
         if (!leftHand.isValid)
         {
@@ -39,12 +52,12 @@ public class BallInfo : MonoBehaviour
         {
             bool xPressed;
             bool yPressed;
+            bool stickPressed;
 
             if (leftHand.TryGetFeatureValue(CommonUsages.primaryButton, out xPressed))
             {
                 if (xPressed)
                 {
-                    //Debug.Log("X button pressed!");
                     resetBall();
                 }
             }
@@ -52,8 +65,17 @@ public class BallInfo : MonoBehaviour
             {
                 if (yPressed)
                 {
-                    //Debug.Log("X button pressed!");
-                    Time.timeScale = 1.0f;
+                    movePlayer();
+                }
+            }
+
+            // Vaihtaa pelaajan puolta tatilla
+            if (leftHand.TryGetFeatureValue(CommonUsages.primary2DAxisClick, out stickPressed))
+            {
+                if (stickPressed)
+                {
+                    leftSide = !leftSide;
+                    movePlayer();
                 }
             }
         }
@@ -105,6 +127,27 @@ public class BallInfo : MonoBehaviour
 
             StartCoroutine(Hole.UnfreezeBall());
         }
+    }
+
+    private void movePlayer()
+    {
+
+        GameObject Player = GameObject.Find("Player");
+
+        if(leftSide)
+        {
+            Player.transform.position =
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z + 0.5f);
+        }
+        else
+        {
+            Player.transform.position =
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z - 0.5f);
+        }
+
+
+
+        Player.transform.rotation = Quaternion.Euler(0, 0, 0);
     }
 
     private void resetBall()
