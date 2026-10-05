@@ -36,8 +36,6 @@ public class BallMove : MonoBehaviour
         ballbody.AddForce(-ballVelocity.normalized * 0.75f);
 
         CheckBallStop();
-
-        print(currentBallPos);
     }
 
     public void Hit(Vector3 clubVelocity)
