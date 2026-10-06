@@ -108,7 +108,7 @@ public class BallInfo : MonoBehaviour
 
         }
 
-        print("Current hits: " + CurrentHits);
+        //print("Current hits: " + CurrentHits);
 
     }
     IEnumerator OutOfBounds()

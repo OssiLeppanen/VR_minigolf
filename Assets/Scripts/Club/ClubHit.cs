@@ -72,3 +72,6 @@ public class ClubHit : MonoBehaviour
 
 
 
+// oikee käsi ylhäällä:
+// x= 0.033 y = 1.727 z = -0.057
+// x = 129.208 y = 166.083 z = -33.937
