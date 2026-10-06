@@ -10,6 +10,7 @@ public class BallMove : MonoBehaviour
 
     public static Vector3 currentBallPos = Vector3.zero;
 
+    public static bool ballStuck = false;
 
     //float maxSpeed = 100f;
 
@@ -24,7 +25,7 @@ public class BallMove : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            ballbody.AddForce(new Vector3(1.5f, 0.0f, 0.0f).normalized * 10f, ForceMode.Impulse);
+            ballbody.AddForce(new Vector3(1.5f, 0.0f, 0.0f).normalized * 1f, ForceMode.Impulse);
         }
 
         if (Input.GetKeyDown(KeyCode.W))
@@ -64,6 +65,36 @@ public class BallMove : MonoBehaviour
                 ballbody.freezeRotation = true;
                 ballStopped = true;
 
+                // pois jumista
+                if (ballStuck)
+                {
+                    ballStuck = false;
+
+                    string level = "Level_" + BallInfo.CurrentLevel;
+
+                    GameObject Level = GameObject.Find(level);
+
+                    if (Level != null)
+                    {
+
+                        ballbody.freezeRotation = true;
+
+                        ballbody.linearVelocity = Vector3.zero;
+                        ballbody.angularVelocity = Vector3.zero;
+
+                        Transform startPoint = Level.transform.GetChild(0);
+
+                        BallInfo.Ball.transform.position =
+                           new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
+
+                        StuckFix.ballFixed = true;
+
+                        BallInfo.Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
+
+                        StartCoroutine(Hole.UnfreezeBall());
+                    }
+                }
+
                 currentBallPos = ballbody.position;
             }
             else
@@ -73,4 +104,5 @@ public class BallMove : MonoBehaviour
             }
         }
     }
+
 }

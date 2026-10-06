@@ -195,7 +195,7 @@ public class BallInfo : MonoBehaviour
 
     private void resetBall()
     {
-        CurrentLevel = 1;
+        CurrentLevel = 3;
 
         string level = "Level_" + BallInfo.CurrentLevel;
 
