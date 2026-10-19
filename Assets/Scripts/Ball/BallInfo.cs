@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.XR;
+using Unity.XR.CoreUtils;
 
 public class BallInfo : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class BallInfo : MonoBehaviour
     private InputDevice leftHand;
 
     private InputDevice rightHand;
+
+    public XROrigin xrOrigin;
     void Start()
     {
         Ball = this.gameObject;
@@ -165,18 +168,22 @@ public class BallInfo : MonoBehaviour
 
         if(leftSide)
         {
-            Player.transform.position =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z);
+            Vector3 targetPos =
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z + 0.5f);
+
+            xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
         else
         {
-            Player.transform.position =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z - 2.0f);
+            Vector3 targetPos =
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y, BallMove.ballbody.position.z - 0.5f);
+
+            xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
 
 
 
-        Player.transform.rotation = Quaternion.Euler(0, 0, 0);
+        Player.transform.rotation = Quaternion.Euler(0, 180, 0);
     }
 
     private void getClub()
@@ -195,7 +202,7 @@ public class BallInfo : MonoBehaviour
 
     private void resetBall()
     {
-        CurrentLevel = 3;
+        CurrentLevel = 1;
 
         string level = "Level_" + BallInfo.CurrentLevel;
 
