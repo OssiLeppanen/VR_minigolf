@@ -44,6 +44,6 @@ public class MainMenu : MonoBehaviour
     private void Loadlevel1()
     {
         Player.transform.position = new Vector3(-15, 6, -17);
-        Player.transform.rotation = Quaternion.Euler(0, 0, 0);
+        Player.transform.rotation = Quaternion.Euler(0, -4, 0);
     }
 }

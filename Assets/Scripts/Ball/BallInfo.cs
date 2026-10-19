@@ -25,6 +25,13 @@ public class BallInfo : MonoBehaviour
         Ball = this.gameObject;
         
 
+        xrOrigin = FindAnyObjectByType<XROrigin>();
+
+        if (xrOrigin == null)
+        {
+            print("jari");
+        }
+
     }
 
     void Update()
