@@ -19,6 +19,11 @@ public class BallInfo : MonoBehaviour
 
     private InputDevice rightHand;
 
+    private bool xPressedLast = false;
+    private bool yPressedLast = false;
+    private bool aPressedLast = false;
+    private bool bPressedLast = false;
+
     public XROrigin xrOrigin;
     void Start()
     {
@@ -71,17 +76,21 @@ public class BallInfo : MonoBehaviour
 
             if (leftHand.TryGetFeatureValue(CommonUsages.primaryButton, out xPressed))
             {
-                if (xPressed)
+                if (xPressed && !xPressedLast)
                 {
                     resetBall();
                 }
+
+                xPressedLast = xPressed;
             }
             if (leftHand.TryGetFeatureValue(CommonUsages.secondaryButton, out yPressed))
             {
-                if (yPressed)
+                if (yPressed && !yPressedLast)
                 {
                     movePlayer();
                 }
+
+                yPressedLast = yPressed;
             }
 
             // vasen tatti to be used
@@ -102,18 +111,22 @@ public class BallInfo : MonoBehaviour
 
             if (rightHand.TryGetFeatureValue(CommonUsages.primaryButton, out aPressed))
             {
-                if (aPressed)
+                if (aPressed && !aPressedLast)
                 {
                     getClub();
                 }
+
+                aPressedLast = aPressed;
             }
             if (rightHand.TryGetFeatureValue(CommonUsages.secondaryButton, out bPressed))
             {
-                if (bPressed)
+                if (bPressed && !bPressedLast)
                 {
                     leftSide = !leftSide;
                     movePlayer();
                 }
+
+                bPressedLast = bPressed;
             }
 
         }
