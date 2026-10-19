@@ -12,11 +12,25 @@ public class MainMenu : MonoBehaviour
 
     private GameObject Player;
 
+    private GameObject Sea;
+    private bool seaOn;
+    private GameObject menu_Main;
+    private GameObject menu_Options;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Player = GameObject.Find("Player");
+        menu_Main = GameObject.Find("MainMenu");
+        menu_Options = GameObject.Find("Options");
+
+        
+        Sea = GameObject.Find("Water Surface");
+
+        menu_Options.SetActive(false);
+
+
     }
 
     // Update is called once per frame
@@ -33,12 +47,31 @@ public class MainMenu : MonoBehaviour
 
     public void Options()
     {
-
+        menu_Main.SetActive(false);
+        menu_Options.SetActive(true);
     }
 
     public void ExitGame()
     {
         Application.Quit();
+    }
+
+    public void SeaOnOff()
+    {
+        seaOn = !seaOn;
+
+        Sea.SetActive(seaOn);
+    }
+
+    public void BackToMainMenu()
+    {
+        menu_Options.SetActive(false);
+        menu_Main.SetActive(true);
+    }
+
+    public void StartTutorial()
+    {
+
     }
 
     private void Loadlevel1()
