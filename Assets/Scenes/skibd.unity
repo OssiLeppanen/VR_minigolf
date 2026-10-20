@@ -922,7 +922,7 @@ MonoBehaviour:
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
-  m_SelectMode: 1
+  m_SelectMode: 0
   m_FocusMode: 1
   m_CustomReticle: {fileID: 0}
   m_AllowGazeInteraction: 0
@@ -979,8 +979,8 @@ MonoBehaviour:
   m_StartingInteractionStrengthFilters: []
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
-  m_AttachTransform: {fileID: 509484448}
-  m_SecondaryAttachTransform: {fileID: 93533266}
+  m_AttachTransform: {fileID: 0}
+  m_SecondaryAttachTransform: {fileID: 0}
   m_UseDynamicAttach: 0
   m_MatchAttachPosition: 1
   m_MatchAttachRotation: 1
@@ -1026,9 +1026,11 @@ MonoBehaviour:
   m_ThrowAngularVelocityScale: 1
   m_ForceGravityOnDetach: 0
   m_RetainTransformParent: 1
-  m_StartingSingleGrabTransformers: []
-  m_StartingMultipleGrabTransformers: []
-  m_AddDefaultGrabTransformers: 0
+  m_StartingSingleGrabTransformers:
+  - {fileID: 246093709}
+  m_StartingMultipleGrabTransformers:
+  - {fileID: 246093709}
+  m_AddDefaultGrabTransformers: 1
   m_FarAttachMode: 0
   m_LimitLinearVelocity: 0
   m_LimitAngularVelocity: 0
@@ -1038,6 +1040,29 @@ MonoBehaviour:
   rightHandAttachTransform: {fileID: 93533266}
   leftHandLowerAttachTransform: {fileID: 1701527985}
   rightHandLowerAttachTransform: {fileID: 1364988398}
+--- !u!114 &246093709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 246093703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a1302d0d134fa8a2a5b3bf4aec3c20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Transformers.XRGeneralGrabTransformer
+  m_PermittedDisplacementAxes: -1
+  m_ConstrainedAxisDisplacementMode: 1
+  m_TwoHandedRotationMode: 1
+  m_AllowOneHandedScaling: 1
+  m_AllowTwoHandedScaling: 0
+  m_OneHandedScaleSpeed: 0.5
+  m_ThresholdMoveRatioForScale: 0.05
+  m_ClampScaling: 1
+  m_MinimumScaleRatio: 0.25
+  m_MaximumScaleRatio: 2
+  m_ScaleMultiplier: 0.25
 --- !u!1 &254261800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1930,13 +1955,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 509484447}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.038486194, y: -0.6714596, z: 0.73967123, w: -0.023396509}
+  m_LocalRotation: {x: -0.06163645, y: -0.54986095, z: 0.8329783, w: 0.0009944366}
   m_LocalPosition: {x: -0.024, y: 1.693924, z: -0.015}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 246093707}
-  m_LocalEulerAnglesHint: {x: -264.337, y: 165.015, z: -9.96301}
+  m_LocalEulerAnglesHint: {x: -246.337, y: 165.015, z: -9.96301}
 --- !u!4 &615256516 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4503723552366408354, guid: 07725aa4f2d739844b4b6b760f58877b, type: 3}
@@ -2712,6 +2737,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4707726020519314408, guid: 4b365b9f950d70346a0ea1ab0ce64c28, type: 3}
       insertIndex: -1
       addedObject: {fileID: 246093708}
+    - targetCorrespondingSourceObject: {fileID: 4707726020519314408, guid: 4b365b9f950d70346a0ea1ab0ce64c28, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 246093709}
     - targetCorrespondingSourceObject: {fileID: 3598445083326155413, guid: 4b365b9f950d70346a0ea1ab0ce64c28, type: 3}
       insertIndex: -1
       addedObject: {fileID: 302442159}
