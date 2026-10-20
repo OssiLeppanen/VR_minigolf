@@ -23,6 +23,7 @@ public class BallInfo : MonoBehaviour
     private bool yPressedLast = false;
     private bool aPressedLast = false;
     private bool bPressedLast = false;
+    private bool leftStickPressedLast = false;
 
     public XROrigin xrOrigin;
     void Start()
@@ -74,6 +75,7 @@ public class BallInfo : MonoBehaviour
             bool yPressed;
             bool stickPressed;
 
+            // pallo resetti
             if (leftHand.TryGetFeatureValue(CommonUsages.primaryButton, out xPressed))
             {
                 if (xPressed && !xPressedLast)
@@ -83,6 +85,8 @@ public class BallInfo : MonoBehaviour
 
                 xPressedLast = xPressed;
             }
+            
+            // pelaaja pallolle
             if (leftHand.TryGetFeatureValue(CommonUsages.secondaryButton, out yPressed))
             {
                 if (yPressed && !yPressedLast)
@@ -93,12 +97,11 @@ public class BallInfo : MonoBehaviour
                 yPressedLast = yPressed;
             }
 
-            // vasen tatti to be used
             if (leftHand.TryGetFeatureValue(CommonUsages.primary2DAxisClick, out stickPressed))
             {
-                if (stickPressed)
+                if (stickPressed && !leftStickPressedLast)
                 {
-
+                    //menu pop up
                 }
             }
         }
@@ -109,6 +112,8 @@ public class BallInfo : MonoBehaviour
             bool aPressed;
             bool bPressed;
 
+
+            // Maila
             if (rightHand.TryGetFeatureValue(CommonUsages.primaryButton, out aPressed))
             {
                 if (aPressed && !aPressedLast)
@@ -118,6 +123,8 @@ public class BallInfo : MonoBehaviour
 
                 aPressedLast = aPressed;
             }
+
+            // puolen vaihto
             if (rightHand.TryGetFeatureValue(CommonUsages.secondaryButton, out bPressed))
             {
                 if (bPressed && !bPressedLast)

@@ -8,6 +8,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject ExitGames;
 
     [SerializeField] private GameObject Canvas;
+    [SerializeField] private GameObject m_TutorialCanvas;
 
 
     private GameObject Player;
@@ -71,11 +72,14 @@ public class MainMenu : MonoBehaviour
 
     public void StartTutorial()
     {
-
+        Loadlevel1();
+        m_TutorialCanvas.gameObject.SetActive(true);
+        TutorialInfo.TutorialOn = true;
     }
 
     private void Loadlevel1()
     {
+        BallInfo.CurrentLevel = 1;
         Player.transform.position = new Vector3(-15, 6, -17);
         Player.transform.rotation = Quaternion.Euler(0, -4, 0);
     }
