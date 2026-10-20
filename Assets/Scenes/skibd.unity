@@ -1028,7 +1028,7 @@ MonoBehaviour:
   m_RetainTransformParent: 1
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
-  m_AddDefaultGrabTransformers: 1
+  m_AddDefaultGrabTransformers: 0
   m_FarAttachMode: 0
   m_LimitLinearVelocity: 0
   m_LimitAngularVelocity: 0
@@ -2172,6 +2172,7 @@ MonoBehaviour:
   Optioons: {fileID: 254261800}
   ExitGames: {fileID: 1524063123}
   Canvas: {fileID: 703962444}
+  m_TutorialCanvas: {fileID: 0}
 --- !u!114 &703962446
 MonoBehaviour:
   m_ObjectHideFlags: 0

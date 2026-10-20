@@ -24,8 +24,7 @@ public class TutorialInfo : MonoBehaviour
     private GameObject Player;
     void Start()
     {
-        Player = GameObject.Find("Player");
-        print("jari");
+        Player = GameObject.Find("Main Camera");
     }
 
     void ClubControls()
@@ -122,7 +121,9 @@ public class TutorialInfo : MonoBehaviour
 
     void Update()
     {
-        transform.position = Player.transform.position
+		Player = GameObject.Find("Main Camera");
+
+		transform.position = Player.transform.position
                        + Player.transform.forward * 6.7f
                        + Vector3.up * 1.6f;
 
