@@ -4,61 +4,60 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 
-	public class XRTwoHandAttach : XRGrabInteractable
-	{
+public class XRTwoHandAttach : XRGrabInteractable
+{
 	public Transform leftHandAttachTransform;
 	public Transform rightHandAttachTransform;
 	public Transform leftHandLowerAttachTransform;
 	public Transform rightHandLowerAttachTransform;
 
-	bool LeftHandOn = false;
-	bool RightHandOn = false;
+	private IXRSelectInteractor leftHand;
+	private IXRSelectInteractor rightHand;
+
+	public override Transform GetAttachTransform(IXRInteractor interactor)
+	{
+		if (interactor.transform.CompareTag("Left Hand"))
+		{
+			if (leftHand != null && rightHand != null &&
+				leftHandLowerAttachTransform != null)
+				return leftHandLowerAttachTransform;
+
+			if (leftHandAttachTransform != null)
+				return leftHandAttachTransform;
+		}
+
+		if (interactor.transform.CompareTag("Right Hand"))
+		{
+			if (leftHand != null && rightHand != null &&
+				rightHandLowerAttachTransform != null)
+				return rightHandLowerAttachTransform;
+
+			if (rightHandAttachTransform != null)
+				return rightHandAttachTransform;
+		}
+
+		return base.GetAttachTransform(interactor);
+	}
 
 	protected override void OnSelectEntering(SelectEnterEventArgs args)
 	{
-
-		print(args.interactorObject.transform.name);
-	
 		if (args.interactorObject.transform.CompareTag("Left Hand"))
-		{
-			if (!LeftHandOn)
-			{
-				attachTransform = leftHandAttachTransform;
-				LeftHandOn = true;
-			}
-			if(LeftHandOn && !RightHandOn)
-			{
-				attachTransform = leftHandAttachTransform;
-				LeftHandOn = false;
-			}
-			if (LeftHandOn && RightHandOn)
-			{
-				attachTransform = leftHandLowerAttachTransform;
-				LeftHandOn = false;
-				RightHandOn = false;
-			}
-		}
-		if (args.interactorObject.transform.CompareTag("Right Hand"))
-		{
-
-			if (!RightHandOn)
-			{
-				attachTransform = rightHandAttachTransform;
-				RightHandOn = true;
-			}
-			if (RightHandOn && !LeftHandOn)
-			{
-				attachTransform = rightHandAttachTransform;
-				RightHandOn = false;
-			}
-			if (RightHandOn && LeftHandOn)
-			{
-				attachTransform = rightHandLowerAttachTransform;
-				LeftHandOn = false;
-				RightHandOn = false;
-			}
-		}
+			leftHand = args.interactorObject;
+		else if (args.interactorObject.transform.CompareTag("Right Hand"))
+			rightHand = args.interactorObject;
 
 		base.OnSelectEntering(args);
-		}
 	}
+
+	protected override void OnSelectExiting(SelectExitEventArgs args)
+	{
+		base.OnSelectExiting(args);
+
+		if (leftHand == args.interactorObject)
+			leftHand = null;
+
+		if (rightHand == args.interactorObject)
+			rightHand = null;
+	}
+}
+
