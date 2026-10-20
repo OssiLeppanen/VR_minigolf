@@ -143,14 +143,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7596150}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4.85, y: 8.09, z: 56.39}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 445135387}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &28135673
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -299,6 +299,10 @@ PrefabInstance:
     - target: {fileID: 3385675216975658476, guid: d54ca2cad20f6db439fb9c7be27b4956, type: 3}
       propertyPath: m_TagString
       value: Right Hand
+      objectReference: {fileID: 0}
+    - target: {fileID: 7106723033724219003, guid: d54ca2cad20f6db439fb9c7be27b4956, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2640,6 +2644,7 @@ GameObject:
   - component: {fileID: 519604840}
   - component: {fileID: 519604839}
   - component: {fileID: 519604838}
+  - component: {fileID: 519604843}
   m_Layer: 5
   m_Name: TutorialCanvas
   m_TagString: Untagged
@@ -2748,6 +2753,25 @@ RectTransform:
   m_AnchoredPosition: {x: 5.69, y: 8.04}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &519604843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519604837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7951c64acb0fa62458bf30a60089fe2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.UI.TrackedDeviceGraphicRaycaster
+  m_IgnoreReversedGraphics: 0
+  m_CheckFor2DOcclusion: 0
+  m_CheckFor3DOcclusion: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RaycastTriggerInteraction: 1
 --- !u!1001 &554513033
 PrefabInstance:
   m_ObjectHideFlags: 0
