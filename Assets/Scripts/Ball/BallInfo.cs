@@ -59,6 +59,13 @@ public class BallInfo : MonoBehaviour
             movePlayer();
         }
 
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            getClub();
+        }
+
+
+
         if (!leftHand.isValid)
         {
             leftHand = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
@@ -216,12 +223,22 @@ public class BallInfo : MonoBehaviour
 
         Rigidbody mailarb = club.GetComponent<Rigidbody>();
 
-        club.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
+        club.transform.rotation = Quaternion.Euler(0.0f, -90.0f, 0.0f);
         mailarb.linearVelocity = Vector3.zero;
         mailarb.angularVelocity = Vector3.zero;
 
-        club.transform.position =
-            new Vector3(BallMove.ballbody.position.x + 0.1f, BallMove.ballbody.position.y, BallMove.ballbody.position.z + 0.5f);
+        // Maila spawnaa pelaajan puolelle
+        if(leftSide)
+        {
+            club.transform.position =
+                        new Vector3(BallMove.ballbody.position.x + 0.3f, BallMove.ballbody.position.y, BallMove.ballbody.position.z + 0.6f);
+        }
+        else
+        {
+            club.transform.position =
+                        new Vector3(BallMove.ballbody.position.x + 0.3f, BallMove.ballbody.position.y, BallMove.ballbody.position.z - 0.6f);
+        }
+        
     }
 
     private void resetBall()
