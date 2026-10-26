@@ -12,7 +12,7 @@ public class BallMove : MonoBehaviour
 
     public static bool ballStuck = false;
 
-    private bool playerMoved = false;
+    public static bool playerMoved = true;
 
     //float maxSpeed = 100f;
 
@@ -66,12 +66,12 @@ public class BallMove : MonoBehaviour
             {
                 if (ballVelocity.magnitude < 0.15f)
                 {
-                    print("pallo pysähtyny");
                     ballbody.freezeRotation = true;
                     ballStopped = true;
 
-                    if (!playerMoved)
+                    if (!playerMoved && MainMenu.gameStarted)
                     {
+                        print("pelaaja liikutettu");
                         BallInfo.movePlayerAuto();
                         playerMoved = true;
                     }
@@ -90,8 +90,6 @@ public class BallMove : MonoBehaviour
 
             if (ballStopped && ballStuck && !StuckFix.ballFixed)
             {
-                print("Jumis");
-
                 string level = "Level_" + BallInfo.CurrentLevel;
                 GameObject levelObject = GameObject.Find(level);
 

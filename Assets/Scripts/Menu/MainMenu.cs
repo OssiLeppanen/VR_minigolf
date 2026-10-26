@@ -18,6 +18,8 @@ public class MainMenu : MonoBehaviour
     private GameObject menu_Main;
     private GameObject menu_Options;
 
+    public static bool gameStarted = false;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -79,8 +81,9 @@ public class MainMenu : MonoBehaviour
 
     private void Loadlevel1()
     {
+        gameStarted = true;
+        BallMove.ballStopped = false;
+        BallMove.playerMoved = false;
         BallInfo.CurrentLevel = 1;
-        Player.transform.position = new Vector3(-15, 6, -17);
-        Player.transform.rotation = Quaternion.Euler(0, -4, 0);
     }
 }

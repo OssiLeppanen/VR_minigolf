@@ -237,7 +237,7 @@ public class BallInfo : MonoBehaviour
 
 
 
-        Player.transform.rotation = Quaternion.Euler(0, 90, 0);
+        Player.transform.rotation = Quaternion.Euler(0, 180, 0);
     }
 
     private void getClub()
