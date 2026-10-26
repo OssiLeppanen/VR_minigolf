@@ -2,6 +2,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.XR;
 using Unity.XR.CoreUtils;
+using Unity.VisualScripting;
+using UnityEngine.InputSystem.Controls;
 
 public class BallInfo : MonoBehaviour
 {
@@ -26,6 +28,8 @@ public class BallInfo : MonoBehaviour
     private bool leftStickPressedLast = false;
 
     public static XROrigin xrOrigin;
+
+    private static float clubTimer = 0.0f;
     void Start()
     {
         Ball = this.gameObject;
@@ -42,6 +46,13 @@ public class BallInfo : MonoBehaviour
 
     void Update()
     {
+        clubTimer += Time.deltaTime;
+
+        // Mailan ajastin jos vaihtaa paikkaa
+        if(clubTimer > 1.0f)
+        {
+            EnableClubCollider();
+        }
 
         if (Input.GetKeyDown(KeyCode.R))
         {
@@ -62,6 +73,11 @@ public class BallInfo : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.C))
         {
             getClub();
+        }
+
+        if (Input.GetKeyDown(KeyCode.K))
+        {
+            clubTimer = 0;
         }
 
 
@@ -173,6 +189,8 @@ public class BallInfo : MonoBehaviour
 
         Player.transform.rotation = Quaternion.Euler(0, 90, 0);
 
+        DisableClubCollider();
+
         if (leftSide)
         {
             // xrOrigin.CameraYOffset
@@ -188,7 +206,6 @@ public class BallInfo : MonoBehaviour
 
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
-
         
     }
 
@@ -198,6 +215,8 @@ public class BallInfo : MonoBehaviour
 
         Player.transform.rotation = Quaternion.Euler(0, 90, 0);
 
+        DisableClubCollider();
+
         if (leftSide)
         {
             // xrOrigin.CameraYOffset
@@ -214,7 +233,26 @@ public class BallInfo : MonoBehaviour
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
 
-        
+    }
+
+    public static void DisableClubCollider()
+    {
+        clubTimer = 0;
+
+        GameObject club = GameObject.Find("golfmaila");
+
+        BoxCollider boksi = club.GetComponentInChildren<BoxCollider>();
+
+        boksi.enabled = false;
+    }
+
+    public static void EnableClubCollider()
+    {
+        GameObject club = GameObject.Find("golfmaila");
+
+        BoxCollider boksi = club.GetComponentInChildren<BoxCollider>();
+
+        boksi.enabled = true;
     }
 
     private void getClub()
