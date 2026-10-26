@@ -166,30 +166,7 @@ public class BallInfo : MonoBehaviour
     {
         GameObject Player = GameObject.Find("Player");
 
-        if(leftSide)
-        {
-            // xrOrigin.CameraYOffset
-            Vector3 targetPos =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.7f, BallMove.ballbody.position.z + 0.5f);
-
-            xrOrigin.MoveCameraToWorldLocation(targetPos);
-        }
-        else
-        {
-            Vector3 targetPos =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.7f, BallMove.ballbody.position.z - 0.5f);
-
-            xrOrigin.MoveCameraToWorldLocation(targetPos);
-        }
-
-
-
-        Player.transform.rotation = Quaternion.Euler(0, 180, 0);
-    }
-
-    public static void movePlayerAuto()
-    {
-        GameObject Player = GameObject.Find("Player");
+        Player.transform.rotation = Quaternion.Euler(0, 90, 0);
 
         if (leftSide)
         {
@@ -209,7 +186,32 @@ public class BallInfo : MonoBehaviour
 
 
 
-        Player.transform.rotation = Quaternion.Euler(0, 180, 0);
+        
+    }
+
+    public static void movePlayerAuto()
+    {
+        GameObject Player = GameObject.Find("Player");
+
+        Player.transform.rotation = Quaternion.Euler(0, 90, 0);
+
+        if (leftSide)
+        {
+            // xrOrigin.CameraYOffset
+            Vector3 targetPos =
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.8f, BallMove.ballbody.position.z + 0.5f);
+
+            xrOrigin.MoveCameraToWorldLocation(targetPos);
+        }
+        else
+        {
+            Vector3 targetPos =
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.8f, BallMove.ballbody.position.z - 0.5f);
+
+            xrOrigin.MoveCameraToWorldLocation(targetPos);
+        }
+
+        
     }
 
     private void getClub()
