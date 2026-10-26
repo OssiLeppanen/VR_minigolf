@@ -156,8 +156,6 @@ public class BallInfo : MonoBehaviour
             // Pallo oikein päi
         Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
 
-		BallMove.OutOfBounds = false;
-
 		StartCoroutine(Hole.UnfreezeBall());
        
     }
@@ -183,8 +181,6 @@ public class BallInfo : MonoBehaviour
 
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
-
-
 
         
     }
@@ -261,7 +257,6 @@ public class BallInfo : MonoBehaviour
     {
         if (other.CompareTag("Bounds"))
         {
-            print("oob");
             BallMove.OutOfBounds = true;
             StartCoroutine(OutOfBounds());
         }

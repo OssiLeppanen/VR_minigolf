@@ -34,7 +34,7 @@ public class BallMove : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.W))
         {
-            ballbody.AddForce(new Vector3(1.5f, 1.0f, 1.0f).normalized * 10f, ForceMode.Impulse);
+            ballbody.AddForce(new Vector3(1.5f, 1.0f, 0.0f).normalized * 10f, ForceMode.Impulse);
         }
 
         // Kitka
