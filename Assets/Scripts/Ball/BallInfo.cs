@@ -13,7 +13,7 @@ public class BallInfo : MonoBehaviour
 
     public static int CurrentHits = 0;
 
-    private bool leftSide = true;
+    public static bool leftSide = true;
 
     private InputDevice leftHand;
 
@@ -25,7 +25,7 @@ public class BallInfo : MonoBehaviour
     private bool bPressedLast = false;
     private bool leftStickPressedLast = false;
 
-    public XROrigin xrOrigin;
+    public static XROrigin xrOrigin;
     void Start()
     {
         Ball = this.gameObject;
@@ -212,6 +212,32 @@ public class BallInfo : MonoBehaviour
 
 
         Player.transform.rotation = Quaternion.Euler(0, 180, 0);
+    }
+
+    public static void movePlayerAuto()
+    {
+
+        GameObject Player = GameObject.Find("Player");
+
+        if (leftSide)
+        {
+            // xrOrigin.CameraYOffset
+            Vector3 targetPos =
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.7f, BallMove.ballbody.position.z + 0.5f);
+
+            xrOrigin.MoveCameraToWorldLocation(targetPos);
+        }
+        else
+        {
+            Vector3 targetPos =
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.7f, BallMove.ballbody.position.z - 0.5f);
+
+            xrOrigin.MoveCameraToWorldLocation(targetPos);
+        }
+
+
+
+        Player.transform.rotation = Quaternion.Euler(0, 90, 0);
     }
 
     private void getClub()

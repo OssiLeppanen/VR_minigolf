@@ -12,6 +12,8 @@ public class BallMove : MonoBehaviour
 
     public static bool ballStuck = false;
 
+    private bool playerMoved = false;
+
     //float maxSpeed = 100f;
 
     void Start()
@@ -60,47 +62,60 @@ public class BallMove : MonoBehaviour
     {
         if (ballbody != null)
         {
-            if (ballVelocity.magnitude < 0.15f)
+            if(!ballStopped)
             {
-                ballbody.freezeRotation = true;
-                ballStopped = true;
-
-                // pois jumista
-                if (ballStuck)
+                if (ballVelocity.magnitude < 0.15f)
                 {
-                    ballStuck = false;
+                    print("pallo pysähtyny");
+                    ballbody.freezeRotation = true;
+                    ballStopped = true;
 
-                    string level = "Level_" + BallInfo.CurrentLevel;
-
-                    GameObject Level = GameObject.Find(level);
-
-                    if (Level != null)
+                    if (!playerMoved)
                     {
-
-                        ballbody.freezeRotation = true;
-
-                        ballbody.linearVelocity = Vector3.zero;
-                        ballbody.angularVelocity = Vector3.zero;
-
-                        Transform startPoint = Level.transform.GetChild(0);
-
-                        BallInfo.Ball.transform.position =
-                           new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
-
-                        StuckFix.ballFixed = true;
-
-                        BallInfo.Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
-
-                        StartCoroutine(Hole.UnfreezeBall());
+                        BallInfo.movePlayerAuto();
+                        playerMoved = true;
                     }
+
+                    currentBallPos = ballbody.position;
                 }
 
-                currentBallPos = ballbody.position;
             }
-            else
+            else if (ballVelocity.magnitude > 0.15f)
             {
                 ballbody.freezeRotation = false;
                 ballStopped = false;
+                playerMoved = false;
+                StuckFix.ballFixed = false;
+            }
+
+            if (ballStopped && ballStuck && !StuckFix.ballFixed)
+            {
+                print("Jumis");
+
+                string level = "Level_" + BallInfo.CurrentLevel;
+                GameObject levelObject = GameObject.Find(level);
+
+                if (levelObject == null)
+                    return;
+
+                ballStuck = false;
+                StuckFix.ballFixed = true;
+
+                ballbody.linearVelocity = Vector3.zero;
+                ballbody.angularVelocity = Vector3.zero;
+                ballbody.freezeRotation = true;
+
+                Transform startPoint = levelObject.transform.GetChild(0);
+
+                BallInfo.Ball.transform.position = new Vector3(
+                    startPoint.position.x,
+                    startPoint.position.y + 0.1f,
+                    startPoint.position.z
+                );
+
+                BallInfo.Ball.transform.rotation = Quaternion.identity;
+
+                StartCoroutine(Hole.UnfreezeBall());
             }
         }
     }
