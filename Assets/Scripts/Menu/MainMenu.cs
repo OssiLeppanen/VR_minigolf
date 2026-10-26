@@ -82,8 +82,8 @@ public class MainMenu : MonoBehaviour
     private void Loadlevel1()
     {
         gameStarted = true;
-        BallMove.ballStopped = false;
         BallMove.playerMoved = false;
         BallInfo.CurrentLevel = 1;
+        BallInfo.movePlayerAuto();
     }
 }

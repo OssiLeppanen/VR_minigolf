@@ -80,7 +80,7 @@ public class BallInfo : MonoBehaviour
             {
                 if (xPressed && !xPressedLast)
                 {
-                    resetBall();
+                    //resetBall();
                 }
 
                 xPressedLast = xPressed;
@@ -143,8 +143,7 @@ public class BallInfo : MonoBehaviour
     }
     IEnumerator OutOfBounds()
     {
-
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(1.5f);
 
         BallMove.ballbody.freezeRotation = true;
 
@@ -157,40 +156,14 @@ public class BallInfo : MonoBehaviour
             // Pallo oikein päi
         Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
 
-        StartCoroutine(Hole.UnfreezeBall());
+		BallMove.OutOfBounds = false;
+
+		StartCoroutine(Hole.UnfreezeBall());
        
-    }
-
-    IEnumerator OutOfBoundsLevelStart()
-    {
-        // atm kentän alkuun myöhemmin lyönnistä lähteneeseen kohtaan
-        string level = "Level_" + BallInfo.CurrentLevel;
-
-        GameObject Level = GameObject.Find(level);
-
-        yield return new WaitForSeconds(3);
-
-        if (Level != null)
-        {
-
-            BallMove.ballbody.freezeRotation = true;
-
-            Transform startPoint = Level.transform.GetChild(0);
-
-            // Pallo menee sen päälle
-            Ball.transform.position =
-                new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
-
-            // Pallo oikein päi
-            Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
-
-            StartCoroutine(Hole.UnfreezeBall());
-        }
     }
 
     private void movePlayer()
     {
-
         GameObject Player = GameObject.Find("Player");
 
         if(leftSide)
@@ -216,21 +189,20 @@ public class BallInfo : MonoBehaviour
 
     public static void movePlayerAuto()
     {
-
         GameObject Player = GameObject.Find("Player");
 
         if (leftSide)
         {
             // xrOrigin.CameraYOffset
             Vector3 targetPos =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.7f, BallMove.ballbody.position.z + 0.5f);
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.8f, BallMove.ballbody.position.z + 0.5f);
 
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
         else
         {
             Vector3 targetPos =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.7f, BallMove.ballbody.position.z - 0.5f);
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.8f, BallMove.ballbody.position.z - 0.5f);
 
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
@@ -287,6 +259,8 @@ public class BallInfo : MonoBehaviour
     {
         if (other.CompareTag("Bounds"))
         {
+            print("oob");
+            BallMove.OutOfBounds = true;
             StartCoroutine(OutOfBounds());
         }
     }

@@ -14,6 +14,8 @@ public class BallMove : MonoBehaviour
 
     public static bool playerMoved = true;
 
+    public static bool OutOfBounds = false;
+
     //float maxSpeed = 100f;
 
     void Start()
@@ -62,17 +64,16 @@ public class BallMove : MonoBehaviour
     {
         if (ballbody != null)
         {
-            if(!ballStopped)
+            if(!ballStopped && !OutOfBounds)
             {
                 if (ballVelocity.magnitude < 0.15f)
                 {
                     ballbody.freezeRotation = true;
                     ballStopped = true;
-
                     if (!playerMoved && MainMenu.gameStarted)
                     {
                         print("pelaaja liikutettu");
-                        BallInfo.movePlayerAuto();
+                        //BallInfo.movePlayerAuto();
                         playerMoved = true;
                     }
 
