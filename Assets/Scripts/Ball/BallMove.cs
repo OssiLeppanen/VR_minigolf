@@ -18,6 +18,7 @@ public class BallMove : MonoBehaviour
 
     //float maxSpeed = 100f;
 
+    private float stoppedTimer = 0f;
     void Start()
     {
         ballbody = GetComponent<Rigidbody>();
@@ -62,32 +63,38 @@ public class BallMove : MonoBehaviour
 
     private void CheckBallStop()
     {
-        if (ballbody != null)
-        {
-            if(!ballStopped && !OutOfBounds)
-            {
-                if (ballVelocity.magnitude < 0.15f)
-                {
-                    ballbody.freezeRotation = true;
-                    ballStopped = true;
-                    if (!playerMoved && MainMenu.gameStarted)
-                    {
-                        print("pelaaja liikutettu");
-                        BallInfo.movePlayerAuto();
-                        playerMoved = true;
-                    }
+        if (ballbody == null || OutOfBounds)
+            return;
 
-                    currentBallPos = ballbody.position;
+        if (ballVelocity.magnitude < 0.15f)
+        {
+            stoppedTimer += Time.deltaTime;
+
+            if (!ballStopped && stoppedTimer >= 1f)
+            {
+                ballbody.freezeRotation = true;
+                ballStopped = true;
+
+                if (!playerMoved && MainMenu.gameStarted)
+                {
+                    print("pelaaja liikutettu");
+                    BallInfo.movePlayerAuto();
+                    playerMoved = true;
                 }
 
+                currentBallPos = ballbody.position;
             }
-            else if (ballVelocity.magnitude > 0.15f)
-            {
+        }
+
+        else
+        {
+                stoppedTimer = 0f;
+
                 ballbody.freezeRotation = false;
                 ballStopped = false;
                 playerMoved = false;
                 StuckFix.ballFixed = false;
-            }
+        }
             
             // Pallon jumiinjäämisen tarkastus
             if (ballStopped && ballStuck && !StuckFix.ballFixed)
@@ -117,7 +124,7 @@ public class BallMove : MonoBehaviour
 
                 StartCoroutine(Hole.UnfreezeBall());
             }
-        }
+        
     }
 
 }
