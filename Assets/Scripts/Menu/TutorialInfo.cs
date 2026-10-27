@@ -62,7 +62,7 @@ public class TutorialInfo : MonoBehaviour
 
         arrow2.localRotation = Quaternion.Euler(0, 0, 107.075f);
 
-        m_infotext.text = "Grab to grab club";
+        m_infotext.text = "Grab once to hold club";
     }
 
     void MoveControls()
@@ -86,11 +86,11 @@ public class TutorialInfo : MonoBehaviour
         arrow1 = m_Arrow1.GetComponent<RectTransform>();
 
         arrow1.anchoredPosition =
-            new Vector2(-6.48f, 31.6f);
+            new Vector2(-5.300005f, 36.70001f);
 
-        arrow1.localRotation = Quaternion.Euler(0, 0, -133.811f);
+        arrow1.localRotation = Quaternion.Euler(-5.141f, -15.007f, -108.628f);
 
-        m_infotext.text = "Left stick for menu";
+        m_infotext.text = "Y to move player to ball";
 
         TMP_Text buttonText = m_NextButton.GetComponentInChildren<TMP_Text>();
 
