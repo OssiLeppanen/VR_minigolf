@@ -123,12 +123,6 @@ public class TutorialInfo : MonoBehaviour
     {
 		Player = GameObject.Find("Main Camera");
 
-		transform.position = Player.transform.position
-                       + Player.transform.forward * 6.7f
-                       + Vector3.up * 1.6f;
-
-        transform.rotation = Quaternion.LookRotation(Player.transform.forward);
-
         if (TutorialOn)
         {
             TutorialOn = false;
