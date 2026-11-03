@@ -73,6 +73,7 @@ public class BallMove : MonoBehaviour
             if (!ballStopped && stoppedTimer >= 1f)
             {
                 ballbody.freezeRotation = true;
+                ballbody.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
                 ballStopped = true;
 
                 if (!playerMoved && MainMenu.gameStarted)

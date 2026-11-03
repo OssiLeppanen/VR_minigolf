@@ -86,7 +86,7 @@ public class BallInfo : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.K))
         {
-            clubTimer = 0;
+            CurrentLevel++;
         }
 
 
@@ -221,7 +221,8 @@ public class BallInfo : MonoBehaviour
     {
         GameObject Player = GameObject.Find("Player");
 
-        Player.transform.rotation = Quaternion.Euler(0, 90, 0);
+
+        Player.transform.rotation = BallMove.ballbody.transform.rotation;
 
         DisableClubCollider();
 
@@ -247,7 +248,7 @@ public class BallInfo : MonoBehaviour
     {
         GameObject Player = GameObject.Find("Player");
 
-        Player.transform.rotation = Quaternion.Euler(0, 90, 0);
+        Player.transform.rotation = BallMove.ballbody.transform.rotation;
 
         DisableClubCollider();
 
