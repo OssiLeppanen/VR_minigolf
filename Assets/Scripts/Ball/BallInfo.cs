@@ -27,7 +27,16 @@ public class BallInfo : MonoBehaviour
     private bool bPressedLast = false;
     private bool leftStickPressedLast = false;
 
-    public static XROrigin xrOrigin;
+	public static bool  rightGripPressedLast= false;
+
+	public static bool  leftGripPressedLast = false;
+
+    public static bool IsrightgripPressed = false;
+
+	public static bool IsleftgripPressed = false;
+
+
+	public static XROrigin xrOrigin;
 
     private static float clubTimer = 0.0f;
     void Start()
@@ -97,9 +106,10 @@ public class BallInfo : MonoBehaviour
             bool xPressed;
             bool yPressed;
             bool stickPressed;
+            bool gripPressed;
 
-            // pallo resetti
-            if (leftHand.TryGetFeatureValue(CommonUsages.primaryButton, out xPressed))
+			// pallo resetti
+			if (leftHand.TryGetFeatureValue(CommonUsages.primaryButton, out xPressed))
             {
                 if (xPressed && !xPressedLast)
                 {
@@ -127,17 +137,32 @@ public class BallInfo : MonoBehaviour
                     //menu pop up
                 }
             }
-        }
+
+			if (leftHand.TryGetFeatureValue(CommonUsages.gripButton, out gripPressed))
+
+			{
+
+				if (gripPressed && !leftGripPressedLast)
+				{
+
+                  IsleftgripPressed = !IsleftgripPressed;
+
+				}
+
+				leftGripPressedLast = gripPressed;
+			}
+		}
 
         // oikee käsi
         if (rightHand.isValid)
         {
             bool aPressed;
             bool bPressed;
+			bool gripPressed;
 
 
-            // Maila
-            if (rightHand.TryGetFeatureValue(CommonUsages.primaryButton, out aPressed))
+			// Maila
+			if (rightHand.TryGetFeatureValue(CommonUsages.primaryButton, out aPressed))
             {
                 if (aPressed && !aPressedLast)
                 {
@@ -158,7 +183,16 @@ public class BallInfo : MonoBehaviour
 
                 bPressedLast = bPressed;
             }
+		
+            if(rightHand.TryGetFeatureValue(CommonUsages.gripButton, out gripPressed))
+            {
+				if (gripPressed && !rightGripPressedLast)
+				{
+					IsrightgripPressed = !IsrightgripPressed;
+				}
 
+				rightGripPressedLast = gripPressed;
+			}
         }
 
         //print("Current hits: " + CurrentHits);

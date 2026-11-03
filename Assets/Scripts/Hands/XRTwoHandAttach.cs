@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
-
+using UnityEngine.XR;
+using Unity.XR.CoreUtils;
 
 public class XRTwoHandAttach : XRGrabInteractable
 {
@@ -11,14 +12,30 @@ public class XRTwoHandAttach : XRGrabInteractable
 	public Transform leftHandLowerAttachTransform;
 	public Transform rightHandLowerAttachTransform;
 
+	private BallInfo ballo;
+
+	private InputDevice leftHand;
+
+	private InputDevice rightHand;
+
 	bool LeftHandOn = false;
 	bool RightHandOn = false;
+	bool rightTriggervalue = false;
+	bool leftTriggervalue = false;
+
 
 	protected override void OnSelectEntering(SelectEnterEventArgs args)
 	{
 
 		print(args.interactorObject.transform.name);
-
+	
+		rightTriggervalue = BallInfo.IsrightgripPressed;
+		leftTriggervalue = BallInfo.IsleftgripPressed;
+		print(rightTriggervalue);
+		print("oikeia");
+		//print("skibidi");
+		//print(leftTriggervalue);
+		//print("vasen");
 		if (args.interactorObject.transform.CompareTag("Left Hand"))
 		{
 			if (!LeftHandOn)
@@ -26,11 +43,13 @@ public class XRTwoHandAttach : XRGrabInteractable
 				attachTransform = leftHandAttachTransform;
 				LeftHandOn = true;
 			}
-			else if (LeftHandOn && !RightHandOn)
+
+			else if (!LeftHandOn && RightHandOn)
 			{
 				attachTransform = leftHandAttachTransform;
 				LeftHandOn = false;
 			}
+
 			else if (LeftHandOn && RightHandOn)
 			{
 				attachTransform = leftHandLowerAttachTransform;
@@ -48,8 +67,10 @@ public class XRTwoHandAttach : XRGrabInteractable
 			}
 			else if (RightHandOn && !LeftHandOn)
 			{
+
 				attachTransform = rightHandAttachTransform;
-				RightHandOn = false;
+				RightHandOn = true;
+
 			}
 			else if (RightHandOn && LeftHandOn)
 			{
