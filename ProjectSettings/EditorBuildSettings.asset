@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/DemoScene.unity
     guid: e93ad6748f1ab5144a33de1a31787ae3
   m_configObjects:
+    com.unity.adaptivePerformance.basic.provider_settings: {fileID: 11400000, guid: 77853042d6fc3d74691b63e0802dcc0a, type: 2}
+    com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: d1fa367e81c140d4db7943e87e9429f1, type: 2}
+    com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: 33f7055fdcdf09544a67fd6eb136be67, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: ed13d8eb204b64742883d545ac4f7ac2, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 824f4a8cef0c79f428f6c04360c89660, type: 2}
