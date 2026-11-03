@@ -1,9 +1,10 @@
 using System.Collections;
-using UnityEngine;
-using UnityEngine.XR;
-using Unity.XR.CoreUtils;
 using Unity.VisualScripting;
+using Unity.XR.CoreUtils;
+using UnityEngine;
 using UnityEngine.InputSystem.Controls;
+using UnityEngine.XR;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class BallInfo : MonoBehaviour
 {
@@ -26,6 +27,8 @@ public class BallInfo : MonoBehaviour
     private bool aPressedLast = false;
     private bool bPressedLast = false;
     private bool leftStickPressedLast = false;
+
+    private Vector2 TattiLiike;
 
 	public static bool  rightGripPressedLast= false;
 
@@ -193,7 +196,20 @@ public class BallInfo : MonoBehaviour
 
 				rightGripPressedLast = gripPressed;
 			}
-        }
+
+			if (rightHand.TryGetFeatureValue(CommonUsages.primary2DAxis, out TattiLiike))
+			{
+                if (TattiLiike.y > 0.5)
+				{
+					Fly(TattiLiike);
+				}
+				else if (TattiLiike.y < -0.5)
+				{
+					Fly(TattiLiike);
+				}
+
+			}
+		}
 
         //print("Current hits: " + CurrentHits);
 
@@ -316,7 +332,7 @@ public class BallInfo : MonoBehaviour
 
     private void resetBall()
     {
-
+        
         string level = "Level_" + BallInfo.CurrentLevel;
 
         GameObject Level = GameObject.Find(level);
@@ -349,5 +365,15 @@ public class BallInfo : MonoBehaviour
             BallMove.OutOfBounds = true;
             StartCoroutine(OutOfBounds());
         }
+    }
+
+    private void Fly(Vector2 tattiliikke)
+    {
+        print("fly");
+		GameObject Player = GameObject.Find("Player");
+        print(tattiliikke);
+        
+		Vector3 targetPos = new Vector3(Player.transform.position.x, Player.transform.position.y + tattiliikke.y * 0.05f, Player.transform.position.z);
+        Player.transform.position = targetPos;
     }
 }
