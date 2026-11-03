@@ -195,14 +195,14 @@ public class BallInfo : MonoBehaviour
         {
             // xrOrigin.CameraYOffset
             Vector3 targetPos =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.8f, BallMove.ballbody.position.z + 0.5f);
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 2.3f, BallMove.ballbody.position.z + 0.5f);
 
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
         else
         {
             Vector3 targetPos =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.8f, BallMove.ballbody.position.z - 0.5f);
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 2.3f, BallMove.ballbody.position.z - 0.5f);
 
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
@@ -221,14 +221,14 @@ public class BallInfo : MonoBehaviour
         {
             // xrOrigin.CameraYOffset
             Vector3 targetPos =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.8f, BallMove.ballbody.position.z + 0.5f);
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 2.3f, BallMove.ballbody.position.z + 0.5f);
 
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
         else
         {
             Vector3 targetPos =
-                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 1.8f, BallMove.ballbody.position.z - 0.5f);
+                new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 2.3f, BallMove.ballbody.position.z - 0.5f);
 
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
