@@ -6,6 +6,7 @@ public class BeachBall : BallMove
 {
 	private static bool timer = false;
 
+	float pallonNopeus;
 	float distancetoground = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -30,14 +31,20 @@ public class BeachBall : BallMove
 	{
 
 		StartCoroutine(BallBouncing());
-
-		ballbody.AddForce(Vector3.up * ballVelocity.magnitude * 0.7f, ForceMode.Impulse);
+		pallonNopeus = ballVelocity.magnitude;
+		pallonNopeus = Mathf.Clamp(pallonNopeus, 0, 10);
+		print(pallonNopeus);
+		if(pallonNopeus < 2)
+		{
+			pallonNopeus = 0;
+		}
+		ballbody.AddForce(Vector3.up * 0.5f * pallonNopeus, ForceMode.Impulse);
 	}
 
 
 	public override void AddFriction()
 	{
-		ballbody.AddForce(-ballVelocity.normalized * 0.65f);
+		ballbody.AddForce(-ballVelocity.normalized * 1.65f);
 
 	}
 
@@ -50,13 +57,13 @@ public class BeachBall : BallMove
 	public static IEnumerator BallBouncing()
 	{
 		timer = true;
-		yield return new WaitForSeconds(0.2f);
+		yield return new WaitForSeconds(0.15f);
 		timer = false;
 	}
 
 	private bool IsGrounded()
 	{
-		return Physics.Raycast(transform.position, -Vector3.up, distancetoground + 0.1f);
+		return Physics.Raycast(transform.position, -Vector3.up, distancetoground + 0.01f);
 
 	}
 
