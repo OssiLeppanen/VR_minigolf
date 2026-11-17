@@ -5996,6 +5996,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ball
       objectReference: {fileID: 0}
+    - target: {fileID: 499926311556808475, guid: 597e8209b1729bb48b5f0ab63ae3fbaf, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8410,10 +8414,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BallBeach
       objectReference: {fileID: 0}
-    - target: {fileID: 3332136290025750272, guid: 2319f667b7bfdf84c8aa7517d11db711, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: ce7e9530dc5703c41864aa0159e592e2, type: 2}
     - target: {fileID: 7215055333744066586, guid: 2319f667b7bfdf84c8aa7517d11db711, type: 3}
       propertyPath: m_LocalPosition.x
       value: -13.008491

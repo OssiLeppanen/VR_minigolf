@@ -20,7 +20,7 @@ public class BallMove : MonoBehaviour
     //float maxSpeed = 100f;
 
     private float stoppedTimer = 0f;
-    void Start()
+    public void Start()
     {
         ballbody = GetComponent<Rigidbody>();
 

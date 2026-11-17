@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 3332136290025750272}
   - component: {fileID: 8436410878767961852}
   - component: {fileID: 6293749688911004202}
-  - component: {fileID: 4914549878184218655}
   - component: {fileID: 53004125639137687}
+  - component: {fileID: -4127373671421657976}
   m_Layer: 6
   m_Name: BallBeach
   m_TagString: Ball
@@ -70,7 +70,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 55afd24debdd7184084e1e07d020b9b4, type: 2}
+  - {fileID: 2100000, guid: ce7e9530dc5703c41864aa0159e592e2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -142,19 +142,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &4914549878184218655
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2448849729334612292}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 321e2422a2b038d4d8e43190f0967d2f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BallMove
-  ballVelocity: {x: 0, y: 0, z: 0}
 --- !u!114 &53004125639137687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167,3 +154,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e4607b084f086343aa188be6352f1dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallInfo
+--- !u!114 &-4127373671421657976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2448849729334612292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30ebb392f9ff6894f818b4c5e4d680b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeachBall
+  ballVelocity: {x: 0, y: 0, z: 0}
