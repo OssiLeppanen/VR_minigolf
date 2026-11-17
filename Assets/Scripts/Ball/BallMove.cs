@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class BallMove : MonoBehaviour
 {
+
     public static Rigidbody ballbody;
 
     public Vector3 ballVelocity;
@@ -22,6 +23,7 @@ public class BallMove : MonoBehaviour
     void Start()
     {
         ballbody = GetComponent<Rigidbody>();
+
     }
 
     void FixedUpdate()
@@ -89,43 +91,42 @@ public class BallMove : MonoBehaviour
 
         else
         {
-                stoppedTimer = 0f;
+            stoppedTimer = 0f;
 
-                ballbody.freezeRotation = false;
-                ballStopped = false;
-                playerMoved = false;
-                StuckFix.ballFixed = false;
+            ballbody.freezeRotation = false;
+            ballStopped = false;
+            playerMoved = false;
+            StuckFix.ballFixed = false;
         }
-            
-            // Pallon jumiinjäämisen tarkastus
-            if (ballStopped && ballStuck && !StuckFix.ballFixed)
-            {
-                string level = "Level_" + BallInfo.CurrentLevel;
-                GameObject levelObject = GameObject.Find(level);
 
-                if (levelObject == null)
-                    return;
+        // Pallon jumiinjäämisen tarkastus
+        if (ballStopped && ballStuck && !StuckFix.ballFixed)
+        {
+            string level = "Level_" + BallInfo.CurrentLevel;
+            GameObject levelObject = GameObject.Find(level);
 
-                ballStuck = false;
-                StuckFix.ballFixed = true;
+            if (levelObject == null)
+                return;
 
-                ballbody.linearVelocity = Vector3.zero;
-                ballbody.angularVelocity = Vector3.zero;
-                ballbody.freezeRotation = true;
+            ballStuck = false;
+            StuckFix.ballFixed = true;
 
-                Transform startPoint = levelObject.transform.GetChild(0);
+            ballbody.linearVelocity = Vector3.zero;
+            ballbody.angularVelocity = Vector3.zero;
+            ballbody.freezeRotation = true;
 
-                BallInfo.Ball.transform.position = new Vector3(
-                    startPoint.position.x,
-                    startPoint.position.y + 0.1f,
-                    startPoint.position.z
-                );
+            Transform startPoint = levelObject.transform.GetChild(0);
 
-                BallInfo.Ball.transform.rotation = Quaternion.identity;
+            BallInfo.Ball.transform.position = new Vector3(
+                startPoint.position.x,
+                startPoint.position.y + 0.1f,
+                startPoint.position.z
+            );
 
-                StartCoroutine(Hole.UnfreezeBall());
-            }
-        
+            BallInfo.Ball.transform.rotation = Quaternion.identity;
+
+            StartCoroutine(Hole.UnfreezeBall());
+        }
+
     }
-
 }
