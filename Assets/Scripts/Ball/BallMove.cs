@@ -6,6 +6,8 @@ public class BallMove : MonoBehaviour
     // koska static ni voi olla vaan yks pallo scenessä
     public static Rigidbody ballbody;
 
+    public Collider ballcollider;
+
     public Vector3 ballVelocity;
 
     public static bool ballStopped = false;
@@ -24,7 +26,7 @@ public class BallMove : MonoBehaviour
     public void Start()
     {
         ballbody = GetComponent<Rigidbody>();
-
+        ballcollider = GetComponent<Collider>();
     }
 
     public virtual void FixedUpdate()
