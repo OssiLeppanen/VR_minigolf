@@ -1,8 +1,9 @@
+using UnityEditor.AdaptivePerformance.Editor;
 using UnityEngine;
 
 public class BallMove : MonoBehaviour
 {
-
+    // koska static ni voi olla vaan yks pallo scenessä
     public static Rigidbody ballbody;
 
     public Vector3 ballVelocity;
@@ -26,10 +27,9 @@ public class BallMove : MonoBehaviour
 
     }
 
-    void FixedUpdate()
+    public virtual void FixedUpdate()
     {
-        ballVelocity = ballbody.linearVelocity;
-
+        MoveBall();
         if (Input.GetKeyDown(KeyCode.Space))
         {
             ballbody.AddForce(new Vector3(2.5f, 0.0f, 0.0f).normalized * 10f, ForceMode.Impulse);
@@ -41,8 +41,7 @@ public class BallMove : MonoBehaviour
         }
 
         // Kitka
-        ballbody.AddForce(-ballVelocity.normalized * 0.75f);
-
+        AddFriction();
         CheckBallStop();
     }
 
@@ -129,4 +128,16 @@ public class BallMove : MonoBehaviour
         }
 
     }
+
+    public virtual void AddFriction()
+    {
+		ballbody.AddForce(-ballVelocity.normalized * 0.75f);
+
+	}
+
+    public virtual void MoveBall()
+    {
+		ballVelocity = ballbody.linearVelocity;
+
+	}
 }

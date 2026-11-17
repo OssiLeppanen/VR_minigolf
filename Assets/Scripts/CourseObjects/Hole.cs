@@ -2,18 +2,22 @@ using System.Collections;
 using Unity.VisualScripting;
 using Unity.XR.CoreUtils;
 using UnityEditor;
+using UnityEditor.AnimatedValues;
 using UnityEngine;
 
 public class Hole : MonoBehaviour
 {
     private GameObject hole;
     private ParticleSystem confetti;
-    
+
+    private BallMove ballero;
+
     void Start()
     {
         hole = this.gameObject;
 
         confetti = hole.GetComponentInChildren<ParticleSystem>();
+
     }
 
     // Update is called once per frame
