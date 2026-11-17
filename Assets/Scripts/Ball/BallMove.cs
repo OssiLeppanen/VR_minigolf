@@ -41,7 +41,7 @@ public class BallMove : MonoBehaviour
         {
             ballbody.AddForce(new Vector3(1.5f, 1.0f, 0.3f).normalized * 10f, ForceMode.Impulse);
         }
-
+        
         // Kitka
         AddFriction();
         CheckBallStop();
