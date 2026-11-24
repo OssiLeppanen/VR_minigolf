@@ -31,17 +31,15 @@ public class BallInfo : MonoBehaviour
     private Vector2 TattiLiike;
 
 	public static bool  rightGripPressedLast= false;
-
 	public static bool  leftGripPressedLast = false;
-
     public static bool IsrightgripPressed = false;
-
 	public static bool IsleftgripPressed = false;
 
 
 	public static XROrigin xrOrigin;
 
     private static float clubTimer = 0.0f;
+
     void Start()
     {
         Ball = this.gameObject;
@@ -340,8 +338,8 @@ public class BallInfo : MonoBehaviour
 
     private void resetBall()
     {
-        
-        string level = "Level_" + BallInfo.CurrentLevel;
+
+        string level = "Level_6";
 
         GameObject Level = GameObject.Find(level);
 

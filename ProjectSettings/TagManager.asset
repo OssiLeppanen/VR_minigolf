@@ -8,6 +8,12 @@ TagManager:
   - Bounds
   - Left Hand
   - Right Hand
+  - Bounds_1
+  - Bounds_2
+  - Bounds_3
+  - Bounds_4
+  - Bounds_5
+  - Bounds_6
   layers:
   - Default
   - TransparentFX
