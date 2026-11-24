@@ -34,11 +34,11 @@ public class BeachBall : BallMove
 		pallonNopeus = ballVelocity.magnitude;
 		pallonNopeus = Mathf.Clamp(pallonNopeus, 0, 10);
 		print(pallonNopeus);
-		if(pallonNopeus < 2)
+		if(pallonNopeus < 1)
 		{
 			pallonNopeus = 0;
 		}
-		ballbody.AddForce(Vector3.up * 0.5f * pallonNopeus, ForceMode.Impulse);
+		ballbody.AddForce(Vector3.up * 0.3f * pallonNopeus, ForceMode.Impulse);
 	}
 
 
@@ -57,13 +57,13 @@ public class BeachBall : BallMove
 	public static IEnumerator BallBouncing()
 	{
 		timer = true;
-		yield return new WaitForSeconds(0.15f);
+		yield return new WaitForSeconds(0.2f);
 		timer = false;
 	}
 
 	private bool IsGrounded()
 	{
-		return Physics.Raycast(transform.position, -Vector3.up, distancetoground + 0.01f);
+		return Physics.Raycast(transform.position, -Vector3.up, distancetoground);
 
 	}
 

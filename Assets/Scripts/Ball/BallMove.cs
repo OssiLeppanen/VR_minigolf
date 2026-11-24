@@ -37,7 +37,12 @@ public class BallMove : MonoBehaviour
             ballbody.AddForce(new Vector3(2.5f, 0.0f, 0.0f).normalized * 10f, ForceMode.Impulse);
         }
 
-        if (Input.GetKeyDown(KeyCode.W))
+		if (Input.GetKeyDown(KeyCode.O))
+		{
+			ballbody.AddForce(new Vector3(2.5f, 0.0f, 0.0f).normalized * 5f, ForceMode.Impulse);
+		}
+
+		if (Input.GetKeyDown(KeyCode.W))
         {
             ballbody.AddForce(new Vector3(1.5f, 1.0f, 0.3f).normalized * 10f, ForceMode.Impulse);
         }
