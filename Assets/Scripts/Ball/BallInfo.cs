@@ -56,7 +56,7 @@ public class BallInfo : MonoBehaviour
 
     }
 
-    void Update()
+    void FixedUpdate()
     {
         clubTimer += Time.deltaTime;
 
@@ -196,7 +196,7 @@ public class BallInfo : MonoBehaviour
 
 				rightGripPressedLast = gripPressed;
 			}
-
+            // korkeus
 			if (rightHand.TryGetFeatureValue(CommonUsages.primary2DAxis, out TattiLiike))
 			{
                 if (TattiLiike.y > 0.5)
@@ -206,6 +206,14 @@ public class BallInfo : MonoBehaviour
 				else if (TattiLiike.y < -0.5)
 				{
 					Fly(TattiLiike);
+				}
+				if (TattiLiike.x > 0.8)
+				{
+                    Turn(TattiLiike);
+				}
+                else if (TattiLiike.x < -0.8)
+                {
+					Turn(TattiLiike);
 				}
 
 			}
@@ -376,4 +384,9 @@ public class BallInfo : MonoBehaviour
 		Vector3 targetPos = new Vector3(Player.transform.position.x, Player.transform.position.y + tattiliikke.y * 0.05f, Player.transform.position.z);
         Player.transform.position = targetPos;
     }
+
+    private void Turn(Vector2 tattiliike)
+    {
+        xrOrigin.transform.Rotate(0, tattiliike.x * 0.4f, 0);
+	}
 }
