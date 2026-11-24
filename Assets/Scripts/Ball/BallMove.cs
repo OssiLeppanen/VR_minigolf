@@ -1,4 +1,4 @@
-using UnityEditor.AdaptivePerformance.Editor;
+using System.Collections;
 using UnityEngine;
 
 public class BallMove : MonoBehaviour
@@ -18,6 +18,7 @@ public class BallMove : MonoBehaviour
 
     public static bool playerMoved = true;
 
+    // Estää uuden palautuksen tai pallon vaihdon siirron aikana.
     public static bool OutOfBounds = false;
 
     //float maxSpeed = 100f;
@@ -25,6 +26,14 @@ public class BallMove : MonoBehaviour
     private float stoppedTimer = 0f;
     public void Start()
     {
+        if (ballbody == null)
+        {
+            currentBallPos = transform.position;
+            ballStopped = false;
+            ballStuck = false;
+            OutOfBounds = false;
+        }
+
         ballbody = GetComponent<Rigidbody>();
 
         ballcollider = GetComponent<Collider>();
@@ -55,8 +64,13 @@ public class BallMove : MonoBehaviour
 
     public void Hit(Vector3 clubVelocity)
     {
+        if (OutOfBounds)
+            return;
+
         float force = clubVelocity.magnitude;
 
+        ballStopped = false;
+        stoppedTimer = 0f;
         ballbody.AddForce(clubVelocity.normalized * force * 10f, ForceMode.Impulse);
         //Time.timeScale = 0f;
         print(clubVelocity.normalized);
@@ -118,25 +132,40 @@ public class BallMove : MonoBehaviour
             ballStuck = false;
             StuckFix.ballFixed = true;
 
-            ballbody.linearVelocity = Vector3.zero;
-            ballbody.angularVelocity = Vector3.zero;
-            ballbody.freezeRotation = true;
-
             Transform startPoint = levelObject.transform.GetChild(0);
+            StartCoroutine(ResetPosition(startPoint.position + Vector3.up * 0.1f));
+        }
+    }
 
-            BallInfo.Ball.transform.position = new Vector3(
-                startPoint.position.x,
-                startPoint.position.y + 0.1f,
-                startPoint.position.z
-            );
+    protected void OnTriggerExit(Collider other)
+    {
+        if (isActiveAndEnabled && !OutOfBounds && other.CompareTag("Bounds"))
+        {
+            OutOfBounds = true;
+            StartCoroutine(ReturnToLastStop());
+        }
+    }
 
-            BallInfo.Ball.transform.rotation = Quaternion.identity;
+    private IEnumerator ReturnToLastStop()
+    {
+        yield return new WaitForSeconds(1.5f);
+        yield return ResetPosition(currentBallPos);
+    }
 
-		StartCoroutine(Hole.UnfreezeBall());
-
-	}
-
-	}
+    internal static IEnumerator ResetPosition(Vector3 position)
+    {
+        OutOfBounds = true;
+        currentBallPos = position;
+        ballbody.freezeRotation = true;
+        ballbody.linearVelocity = Vector3.zero;
+        ballbody.angularVelocity = Vector3.zero;
+        ballbody.position = position;
+        ballbody.rotation = Quaternion.identity;
+        ballStopped = false;
+        ballStuck = false;
+        playerMoved = false;
+        yield return Hole.UnfreezeBall();
+    }
 
 	public virtual void AddFriction()
     {

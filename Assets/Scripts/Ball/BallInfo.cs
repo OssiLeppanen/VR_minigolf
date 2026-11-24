@@ -1,10 +1,6 @@
-using System.Collections;
-using Unity.VisualScripting;
 using Unity.XR.CoreUtils;
 using UnityEngine;
-using UnityEngine.InputSystem.Controls;
 using UnityEngine.XR;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class BallInfo : MonoBehaviour
 {
@@ -90,10 +86,14 @@ public class BallInfo : MonoBehaviour
         {
             CurrentLevel++;
         }
+		if (Input.GetKeyDown(KeyCode.B))
+		{
+			SwapBalls();
+		}
 
 
 
-        if (!leftHand.isValid)
+		if (!leftHand.isValid)
         {
             leftHand = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
         }
@@ -223,24 +223,6 @@ public class BallInfo : MonoBehaviour
         //print("Current hits: " + CurrentHits);
 
     }
-    IEnumerator OutOfBounds()
-    {
-        yield return new WaitForSeconds(1.5f);
-
-        BallMove.ballbody.freezeRotation = true;
-
-        BallMove.ballbody.linearVelocity = Vector3.zero;
-        BallMove.ballbody.angularVelocity = Vector3.zero;
-
-            // Pallo menee sen päälle
-        Ball.transform.position = BallMove.currentBallPos;
-
-            // Pallo oikein päi
-        Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
-
-		StartCoroutine(Hole.UnfreezeBall());
-       
-    }
 
     private void movePlayer()
     {
@@ -342,37 +324,18 @@ public class BallInfo : MonoBehaviour
     private void resetBall()
     {
 
-        string level = "Level_6";
+        if (BallMove.OutOfBounds)
+            return;
+
+        string level = "Level_" + CurrentLevel;
 
         GameObject Level = GameObject.Find(level);
 
         if (Level != null)
         {
 
-            BallMove.ballbody.freezeRotation = true;
-
-            BallMove.ballbody.linearVelocity = Vector3.zero;
-            BallMove.ballbody.angularVelocity = Vector3.zero;
-
             Transform startPoint = Level.transform.GetChild(0);
-
-            // Pallo menee sen päälle
-            Ball.transform.position =
-               new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
-
-            // Pallo oikein päi
-            Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
-
-            StartCoroutine(Hole.UnfreezeBall());
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Bounds"))
-        {
-            BallMove.OutOfBounds = true;
-            StartCoroutine(OutOfBounds());
+            StartCoroutine(BallMove.ResetPosition(startPoint.position + Vector3.up * 0.1f));
         }
     }
 
@@ -393,6 +356,11 @@ public class BallInfo : MonoBehaviour
 
 	private void SwapBalls()
 	{
+		if (Ball.transform.childCount < 2 || !BallMove.ballStopped || BallMove.OutOfBounds)
+			return;
+
+		Vector3 position = BallMove.ballbody.position;
+
 		// Sammutetaan nykyinen pallo
 		Ball.transform.GetChild(currentBall).gameObject.SetActive(false);
 
@@ -406,6 +374,13 @@ public class BallInfo : MonoBehaviour
 		}
 
 		// Aktivoidaan uusi pallo
-		Ball.transform.GetChild(currentBall).gameObject.SetActive(true);
+		GameObject nextBall = Ball.transform.GetChild(currentBall).gameObject;
+		BallMove.ballbody = nextBall.GetComponent<Rigidbody>();
+		nextBall.SetActive(true);
+		BallMove.ballbody.position = position;
+		BallMove.ballbody.rotation = Quaternion.identity;
+		BallMove.ballbody.linearVelocity = Vector3.zero;
+		BallMove.ballbody.angularVelocity = Vector3.zero;
+		BallMove.ballbody.freezeRotation = true;
 	}
 }

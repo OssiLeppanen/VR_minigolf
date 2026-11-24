@@ -8498,7 +8498,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2448849729334612292, guid: 2319f667b7bfdf84c8aa7517d11db711, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Ball
       objectReference: {fileID: 0}
     - target: {fileID: 7215055333744066586, guid: 2319f667b7bfdf84c8aa7517d11db711, type: 3}
       propertyPath: m_LocalScale.x
@@ -8761,7 +8761,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9126966721681191217, guid: 4748cab9b10f3ec4c8664c5b6877e17f, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Ball
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

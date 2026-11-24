@@ -30,13 +30,13 @@ public class BeachBall : BallMove
 	private void BounceBall()
 	{
 
-		StartCoroutine(BallBouncing());
 		pallonNopeus = ballVelocity.magnitude;
 		pallonNopeus = Mathf.Clamp(pallonNopeus, 0, 10);
 		if(pallonNopeus < 1)
 		{
-			pallonNopeus = 0;
+			return;
 		}
+		StartCoroutine(BallBouncing());
 		ballbody.AddForce(Vector3.up * 0.3f * pallonNopeus, ForceMode.Impulse);
 	}
 

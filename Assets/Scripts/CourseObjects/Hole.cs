@@ -1,8 +1,4 @@
 using System.Collections;
-using Unity.VisualScripting;
-using Unity.XR.CoreUtils;
-using UnityEditor;
-using UnityEditor.AnimatedValues;
 using UnityEngine;
 
 public class Hole : MonoBehaviour
@@ -10,7 +6,7 @@ public class Hole : MonoBehaviour
     private GameObject hole;
     private ParticleSystem confetti;
 
-    private BallMove ballero;
+    private bool completed;
 
     void Start()
     {
@@ -35,45 +31,29 @@ public class Hole : MonoBehaviour
 
     IEnumerator ChangeLevels()
     {
-        // todo: lyönnit = 0
-
-        BallInfo.CurrentLevel++;
-
-        string level = "Level_" + BallInfo.CurrentLevel;
-
+        int nextLevelNumber = BallInfo.CurrentLevel + 1;
+        string level = "Level_" + nextLevelNumber;
         GameObject nextLevel = GameObject.Find(level);
+        if (nextLevel == null)
+            yield break;
 
+        BallMove.OutOfBounds = true;
+        BallMove.ballbody.freezeRotation = true;
         yield return new WaitForSeconds(3);
 
-        if (nextLevel != null)
-        {
-            // Lyönnit nollaa
-            BallInfo.CurrentHits = 0;
-
-            // Hakee seuraavan kentän starting pointin kunhan se on ekana
-            Transform startPoint = nextLevel.transform.GetChild(0);
-
-            // Pallo menee sen päälle
-            BallInfo.Ball.transform.position = 
-                new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
-
-            // uus tallennettu positio oob varten
-            BallMove.currentBallPos = 
-                new Vector3(startPoint.position.x, startPoint.position.y + 0.1f, startPoint.position.z);
-
-            // Pallo oikein päi
-            BallInfo.Ball.transform.rotation = Quaternion.Euler(0.0f, 0.0f, 0.0f);
-
-            StartCoroutine(UnfreezeBall());
-        }
+        BallInfo.CurrentLevel = nextLevelNumber;
+        BallInfo.CurrentHits = 0;
+        Transform startPoint = nextLevel.transform.GetChild(0);
+        yield return BallMove.ResetPosition(startPoint.position + Vector3.up * 0.1f);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Ball"))
+        if (!completed && !BallMove.OutOfBounds && other.CompareTag("Ball"))
         {
-            BallMove.ballbody.freezeRotation = true;
-            confetti.Play();
+            completed = true;
+            if (confetti != null)
+                confetti.Play();
             StartCoroutine(ChangeLevels());
         }
     }
