@@ -12,6 +12,8 @@ public class BallInfo : MonoBehaviour
     // Pallon nykynen kenttä
     public static int CurrentLevel = 1;
 
+    private int currentBall;
+
     public static GameObject Ball;
 
     public static int CurrentHits = 0;
@@ -57,9 +59,8 @@ public class BallInfo : MonoBehaviour
     void FixedUpdate()
     {
         clubTimer += Time.deltaTime;
-
-        // Mailan ajastin jos vaihtaa paikkaa
-        if(clubTimer > 1.0f)
+		// Mailan ajastin jos vaihtaa paikkaa
+		if (clubTimer > 1.0f)
         {
             EnableClubCollider();
         }
@@ -135,8 +136,10 @@ public class BallInfo : MonoBehaviour
             {
                 if (stickPressed && !leftStickPressedLast)
                 {
-                    //menu pop up
+                    SwapBalls();
+                    
                 }
+                leftStickPressedLast = stickPressed;
             }
 
 			if (leftHand.TryGetFeatureValue(CommonUsages.gripButton, out gripPressed))
@@ -386,5 +389,23 @@ public class BallInfo : MonoBehaviour
     private void Turn(Vector2 tattiliike)
     {
         xrOrigin.transform.Rotate(0, tattiliike.x * 0.4f, 0);
+	}
+
+	private void SwapBalls()
+	{
+		// Sammutetaan nykyinen pallo
+		Ball.transform.GetChild(currentBall).gameObject.SetActive(false);
+
+		// Vaihdetaan seuraavaan palloon
+		currentBall++;
+
+		// Palataan ensimmäiseen palloon, jos päästiin loppuun
+		if (currentBall >= Ball.transform.childCount)
+		{
+			currentBall = 0;
+		}
+
+		// Aktivoidaan uusi pallo
+		Ball.transform.GetChild(currentBall).gameObject.SetActive(true);
 	}
 }

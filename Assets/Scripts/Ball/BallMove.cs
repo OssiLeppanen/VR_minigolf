@@ -26,6 +26,7 @@ public class BallMove : MonoBehaviour
     public void Start()
     {
         ballbody = GetComponent<Rigidbody>();
+
         ballcollider = GetComponent<Collider>();
     }
 
@@ -131,12 +132,13 @@ public class BallMove : MonoBehaviour
 
             BallInfo.Ball.transform.rotation = Quaternion.identity;
 
-            StartCoroutine(Hole.UnfreezeBall());
-        }
+		StartCoroutine(Hole.UnfreezeBall());
 
-    }
+	}
 
-    public virtual void AddFriction()
+	}
+
+	public virtual void AddFriction()
     {
 		ballbody.AddForce(-ballVelocity.normalized * 0.75f);
 

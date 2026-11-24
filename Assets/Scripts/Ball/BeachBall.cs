@@ -33,7 +33,6 @@ public class BeachBall : BallMove
 		StartCoroutine(BallBouncing());
 		pallonNopeus = ballVelocity.magnitude;
 		pallonNopeus = Mathf.Clamp(pallonNopeus, 0, 10);
-		print(pallonNopeus);
 		if(pallonNopeus < 1)
 		{
 			pallonNopeus = 0;
