@@ -5,7 +5,7 @@ public class Hole : MonoBehaviour
 {
     private GameObject hole;
     private ParticleSystem confetti;
-
+    [SerializeField] private AudioClip[] audioClips;
     private bool completed;
 
     void Start()
@@ -54,6 +54,7 @@ public class Hole : MonoBehaviour
             completed = true;
             if (confetti != null)
                 confetti.Play();
+            SoundFXManager.Instance.PlayRandomSoundFXClip(audioClips, transform, 0.2f);
             StartCoroutine(ChangeLevels());
         }
     }
