@@ -102,7 +102,7 @@ public class BallInfo : MonoBehaviour
 
 			Vector3 targetPos = new Vector3(Player.transform.position.x + 0.5f, Player.transform.position.y , Player.transform.position.z + 5f);
 			pauseMenu.transform.position = targetPos;
-            pauseMenu.transform.rotation = Player.transform.rotation;
+            pauseMenu.transform.rotation = Quaternion.Euler(Player.transform.rotation.x, Player.transform.rotation.y + 80f, Player.transform.rotation.x);
 			menuIsActive = !menuIsActive;
 			pauseMenu.SetActive(menuIsActive);
 		}
