@@ -41,7 +41,7 @@ AudioSource:
   m_GameObject: {fileID: 8933359179565708713}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 5141768373556728650, guid: eae5ff8c600b4c24b834b0f97b75638e, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0

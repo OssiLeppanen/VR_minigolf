@@ -5,19 +5,17 @@ public class MainMenu : MonoBehaviour
 {
     [SerializeField] private GameObject PlayGames;
     [SerializeField] private GameObject Optioons;
-    [SerializeField] private GameObject ExitGames;
-
+	[SerializeField] private GameObject MainMenus;
+	[SerializeField] private GameObject ExitGames;
     [SerializeField] private GameObject Canvas;
     [SerializeField] private GameObject m_TutorialCanvas;
+    [SerializeField] private GameObject Volumemenu;
 
 
     private GameObject Player;
 
     private GameObject Sea;
     private bool seaOn;
-    private GameObject menu_Main;
-    private GameObject menu_Options;
-
     public static bool gameStarted = false;
 
 
@@ -25,13 +23,7 @@ public class MainMenu : MonoBehaviour
     void Start()
     {
         Player = GameObject.Find("Player");
-        menu_Main = GameObject.Find("MainMenu");
-        menu_Options = GameObject.Find("Options");
-
-        
-        Sea = GameObject.Find("Water Surface");
-
-        menu_Options.SetActive(false);
+		Sea = GameObject.Find("Water Surface");
 
 
     }
@@ -50,11 +42,17 @@ public class MainMenu : MonoBehaviour
 
     public void Options()
     {
-        menu_Main.SetActive(false);
-        menu_Options.SetActive(true);
+
+        MainMenus.SetActive(false);
+		Optioons.SetActive(true);
     }
 
-    public void ExitGame()
+    public void VolumeMenu()
+    {
+		Optioons.SetActive(false);
+        Volumemenu.SetActive(true);
+	}
+	public void ExitGame()
     {
         Application.Quit();
     }
@@ -68,10 +66,15 @@ public class MainMenu : MonoBehaviour
 
     public void BackToMainMenu()
     {
-        menu_Options.SetActive(false);
-        menu_Main.SetActive(true);
+		Optioons.SetActive(false);
+		MainMenus.SetActive(true);
     }
 
+    public void BackToSettingsMenu()
+    {
+		Volumemenu.SetActive(false);
+		Optioons.SetActive(true);
+    }
     public void StartTutorial()
     {
         Loadlevel1();
