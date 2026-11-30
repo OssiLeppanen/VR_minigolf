@@ -36,7 +36,7 @@ public class TutorialInfo : MonoBehaviour
 
         arrow1.localRotation = Quaternion.Euler(0, 0, 72.252f);
 
-        m_infotext.text = "A to reset club";
+        m_infotext.text = "A to reset club to ball";
 
         TMP_Text buttonText = m_NextButton.GetComponentInChildren<TMP_Text>();
 
@@ -65,6 +65,23 @@ public class TutorialInfo : MonoBehaviour
         m_infotext.text = "Grab once to hold club";
     }
 
+    void MoveOneControls()
+    {
+        arrow1 = m_Arrow1.GetComponent<RectTransform>();
+
+        arrow1.anchoredPosition =
+            new Vector2(-5.300005f, 36.70001f);
+
+        arrow1.localRotation = Quaternion.Euler(-5.141f, -15.007f, -108.628f);
+
+        m_Arrow2.gameObject.SetActive(false);
+
+        m_infotext.text = "Y to move player to ball";
+
+        TMP_Text buttonText = m_NextButton.GetComponentInChildren<TMP_Text>();
+    }
+
+
     void MoveControls()
     {
 
@@ -76,9 +93,22 @@ public class TutorialInfo : MonoBehaviour
 
         arrow1.localRotation = Quaternion.Euler(0, 0, -35.848f);
 
-        m_Arrow2.gameObject.SetActive(false);
 
         m_infotext.text = "B to change sides";
+    }
+
+    void BallchangeControls()
+    {
+
+        arrow1 = m_Arrow1.GetComponent<RectTransform>();
+        arrow2 = m_Arrow2.GetComponent<RectTransform>();
+
+        arrow1.anchoredPosition =
+            new Vector2(-10.9f, 36.6f);
+
+        arrow1.localRotation = Quaternion.Euler(-5.141f, -15.007f, -108.628f);
+
+        m_infotext.text = "Press left stick to change ball";
     }
 
     void PauseControls()
@@ -86,11 +116,11 @@ public class TutorialInfo : MonoBehaviour
         arrow1 = m_Arrow1.GetComponent<RectTransform>();
 
         arrow1.anchoredPosition =
-            new Vector2(-5.300005f, 36.70001f);
+            new Vector2(23.5f, 35.0f);
 
         arrow1.localRotation = Quaternion.Euler(-5.141f, -15.007f, -108.628f);
 
-        m_infotext.text = "Y to move player to ball";
+        m_infotext.text = "Press right stick for pause menu";
 
         TMP_Text buttonText = m_NextButton.GetComponentInChildren<TMP_Text>();
 
@@ -107,12 +137,18 @@ public class TutorialInfo : MonoBehaviour
                 GrabControls();
                 break;
             case 2:
-                MoveControls();
+                MoveOneControls();
                 break;
             case 3:
-                PauseControls();
+                MoveControls();
                 break;
             case 4:
+                BallchangeControls();
+                break;
+            case 5:
+                PauseControls();
+                break;
+            case 6:
                 m_tutorialPart = 0;
                 m_Canvas.SetActive(false);
                 break;
