@@ -8193,6 +8193,51 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2852613428691503126, guid: 9fb4ef7fb64dc4c408964e74ed2fe396, type: 3}
   m_PrefabInstance: {fileID: 1997434516}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2010533142
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2010533144}
+  - component: {fileID: 2010533143}
+  m_Layer: 0
+  m_Name: SoundMixerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2010533143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010533142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c70cc0a43132bc41a0e26032dbf08d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundMixerManager
+  audioMixer: {fileID: 0}
+--- !u!4 &2010533144
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010533142}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2011659646
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8616,12 +8661,16 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -4810588290068395618, guid: 54c4fe028a9ba154d87e6c42c4cb4c48, type: 3}
       propertyPath: audioClips.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -4810588290068395618, guid: 54c4fe028a9ba154d87e6c42c4cb4c48, type: 3}
       propertyPath: 'audioClips.Array.data[0]'
       value: 
       objectReference: {fileID: 8300000, guid: f4ab5e0ee77d32d4995e759e49db7bbc, type: 3}
+    - target: {fileID: -4810588290068395618, guid: 54c4fe028a9ba154d87e6c42c4cb4c48, type: 3}
+      propertyPath: 'audioClips.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 8ac240f5f67c2a640bbd8ff872724e55, type: 3}
     - target: {fileID: 5125501231075982579, guid: 54c4fe028a9ba154d87e6c42c4cb4c48, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.5786676
@@ -9030,3 +9079,4 @@ SceneRoots:
   - {fileID: 7596151}
   - {fileID: 1796530686}
   - {fileID: 1584207938}
+  - {fileID: 2010533144}
