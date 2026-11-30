@@ -100,7 +100,7 @@ public class BallInfo : MonoBehaviour
 		{
 			GameObject Player = GameObject.Find("Player");
 
-			Vector3 targetPos = new Vector3(Player.transform.position.x + 3.39f, Player.transform.position.y + 0.22f, Player.transform.position.z  -4.11f);
+			Vector3 targetPos = new Vector3(Player.transform.position.x + 0.5f, Player.transform.position.y , Player.transform.position.z + 5f);
 			pauseMenu.transform.position = targetPos;
             pauseMenu.transform.rotation = Player.transform.rotation;
 			menuIsActive = !menuIsActive;
@@ -133,7 +133,7 @@ public class BallInfo : MonoBehaviour
                 {
 					GameObject Player = GameObject.Find("Player");
 
-					Vector3 targetPos = new Vector3(Player.transform.position.x + 3.39f, Player.transform.position.y + 0.22f, Player.transform.position.z - 4.11f);
+					Vector3 targetPos = new Vector3(Player.transform.position.x + 0.5f, Player.transform.position.y, Player.transform.position.z + 5f);
 					pauseMenu.transform.position = targetPos;
 					pauseMenu.transform.rotation = Player.transform.rotation;
                     menuIsActive = !menuIsActive;
