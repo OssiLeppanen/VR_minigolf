@@ -29,6 +29,7 @@ public class BallInfo : MonoBehaviour
     private bool aPressedLast = false;
     private bool bPressedLast = false;
     private bool leftStickPressedLast = false;
+    private bool menuIsActive = false;
     
 
     private Vector2 TattiLiike;
@@ -102,7 +103,8 @@ public class BallInfo : MonoBehaviour
 			Vector3 targetPos = new Vector3(Player.transform.position.x + 3.39f, Player.transform.position.y + 0.22f, Player.transform.position.z  -4.11f);
 			pauseMenu.transform.position = targetPos;
             pauseMenu.transform.rotation = Player.transform.rotation;
-            pauseMenu.SetActive(true);
+			menuIsActive = !menuIsActive;
+			pauseMenu.SetActive(menuIsActive);
 		}
 
 
@@ -131,8 +133,12 @@ public class BallInfo : MonoBehaviour
                 {
 					GameObject Player = GameObject.Find("Player");
 
-					Vector3 targetPos = new Vector3(Player.transform.position.x + 5f, Player.transform.position.y + 4f, Player.transform.position.z);
+					Vector3 targetPos = new Vector3(Player.transform.position.x + 3.39f, Player.transform.position.y + 0.22f, Player.transform.position.z - 4.11f);
 					pauseMenu.transform.position = targetPos;
+					pauseMenu.transform.rotation = Player.transform.rotation;
+                    menuIsActive = !menuIsActive;
+					pauseMenu.SetActive(menuIsActive);
+
 				}
 
                 xPressedLast = xPressed;
