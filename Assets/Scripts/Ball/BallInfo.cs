@@ -4,11 +4,15 @@ using UnityEngine.XR;
 
 public class BallInfo : MonoBehaviour
 {
-
+    [SerializeField] private GameObject pauseMenu;
     // Pallon nykynen kenttä
     public static int CurrentLevel = 1;
 
-    private int currentBall;
+    public float xamount = 1;
+	public float yamount = 1;
+	public float zamount = 1;
+
+	private int currentBall;
 
     public static GameObject Ball;
 
@@ -25,6 +29,7 @@ public class BallInfo : MonoBehaviour
     private bool aPressedLast = false;
     private bool bPressedLast = false;
     private bool leftStickPressedLast = false;
+    
 
     private Vector2 TattiLiike;
 
@@ -90,6 +95,15 @@ public class BallInfo : MonoBehaviour
 		{
 			SwapBalls();
 		}
+		if (Input.GetKeyDown(KeyCode.I))
+		{
+			GameObject Player = GameObject.Find("Player");
+
+			Vector3 targetPos = new Vector3(Player.transform.position.x + 3.39f, Player.transform.position.y + 0.22f, Player.transform.position.z  -4.11f);
+			pauseMenu.transform.position = targetPos;
+            pauseMenu.transform.rotation = Player.transform.rotation;
+            pauseMenu.SetActive(true);
+		}
 
 
 
@@ -110,13 +124,16 @@ public class BallInfo : MonoBehaviour
             bool stickPressed;
             bool gripPressed;
 
-			// pallo resetti
+			// pause menu
 			if (leftHand.TryGetFeatureValue(CommonUsages.primaryButton, out xPressed))
             {
                 if (xPressed && !xPressedLast)
                 {
-                    //resetBall();
-                }
+					GameObject Player = GameObject.Find("Player");
+
+					Vector3 targetPos = new Vector3(Player.transform.position.x + 5f, Player.transform.position.y + 4f, Player.transform.position.z);
+					pauseMenu.transform.position = targetPos;
+				}
 
                 xPressedLast = xPressed;
             }
