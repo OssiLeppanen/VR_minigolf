@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Collections;
 using UnityEngine;
 
@@ -32,6 +33,10 @@ public class Hole : MonoBehaviour
     IEnumerator ChangeLevels()
     {
         int nextLevelNumber = BallInfo.CurrentLevel + 1;
+
+        if (nextLevelNumber > 10)
+            nextLevelNumber = 1;
+
         string level = "Level_" + nextLevelNumber;
         GameObject nextLevel = GameObject.Find(level);
         if (nextLevel == null)
@@ -57,7 +62,7 @@ public class Hole : MonoBehaviour
             if (confetti != null)
                 confetti.Play();
             SoundFXManager.Instance.PlayRandomSoundFXClip(audioClips, transform, 0.2f);
-            StartCoroutine(ChangeLevels());
-        }
+                StartCoroutine(ChangeLevels());
+            }
     }
 }
