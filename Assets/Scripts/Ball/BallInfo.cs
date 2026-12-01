@@ -100,10 +100,10 @@ public class BallInfo : MonoBehaviour
 		{
 			GameObject Player = GameObject.Find("Player");
 
-			Vector3 targetPos = new Vector3(Player.transform.position.x + 0.5f, Player.transform.position.y , Player.transform.position.z + 5f);
+			Vector3 targetPos = Player.transform.position + Player.transform.forward * 6f;
 			pauseMenu.transform.position = targetPos;
-            pauseMenu.transform.rotation = Quaternion.Euler(Player.transform.rotation.x, Player.transform.rotation.y + 80f, Player.transform.rotation.x);
-			menuIsActive = !menuIsActive;
+            pauseMenu.transform.rotation = Player.transform.rotation;
+            menuIsActive = !menuIsActive;
 			pauseMenu.SetActive(menuIsActive);
 		}
 
@@ -133,8 +133,8 @@ public class BallInfo : MonoBehaviour
                 {
 					GameObject Player = GameObject.Find("Player");
 
-					Vector3 targetPos = new Vector3(Player.transform.position.x + 0.5f, Player.transform.position.y, Player.transform.position.z + 5f);
-					pauseMenu.transform.position = targetPos;
+                    Vector3 targetPos = Player.transform.position + Player.transform.forward * 6f;
+                    pauseMenu.transform.position = targetPos;
 					pauseMenu.transform.rotation = Player.transform.rotation;
                     menuIsActive = !menuIsActive;
 					pauseMenu.SetActive(menuIsActive);
