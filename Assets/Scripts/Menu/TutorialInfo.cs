@@ -118,9 +118,9 @@ public class TutorialInfo : MonoBehaviour
         arrow1.anchoredPosition =
             new Vector2(23.5f, 35.0f);
 
-        arrow1.localRotation = Quaternion.Euler(-5.141f, -15.007f, -108.628f);
+        arrow1.localRotation = Quaternion.Euler(-7.52f, 30.6f, -0.21f);
 
-        m_infotext.text = "Press right stick for pause menu";
+        m_infotext.text = "Press X for pause menu";
 
         TMP_Text buttonText = m_NextButton.GetComponentInChildren<TMP_Text>();
 

@@ -18,13 +18,13 @@ public class MainMenu : MonoBehaviour
     private bool seaOn;
     public static bool gameStarted = false;
 
+    public static bool gameRestarted = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Player = GameObject.Find("Player");
 		Sea = GameObject.Find("Water Surface");
-
 
     }
 
@@ -84,9 +84,31 @@ public class MainMenu : MonoBehaviour
 
     private void Loadlevel1()
     {
-        gameStarted = true;
-        BallMove.playerMoved = false;
         BallInfo.CurrentLevel = 1;
+
+        GameObject Level_1 = GameObject.Find("Level_1");
+
+
+        Vector3 StartingPoint = Level_1.transform.GetChild(0).position;
+        Vector3 spawnPosition = StartingPoint + Vector3.up * 0.1f;
+
+        BallMove.ballbody.GetComponent<BallMove>().IgnoreBoundsExitForMenuReset();
+        BallMove.OutOfBounds = false;
+        BallMove.ballbody.linearVelocity = Vector3.zero;
+        BallMove.ballbody.angularVelocity = Vector3.zero;
+        BallMove.ballbody.position = spawnPosition;
+        BallMove.currentBallPos = spawnPosition;
+
+        BallInfo.Ball.gameObject.transform.position = spawnPosition;
+        BallInfo.Ball.transform.GetChild(0).position = BallInfo.Ball.gameObject.transform.position;
+        BallInfo.Ball.transform.GetChild(1).position = BallInfo.Ball.gameObject.transform.position;
+        BallInfo.Ball.transform.GetChild(2).position = BallInfo.Ball.gameObject.transform.position;
+
+
+        BallMove.playerMoved = false;
+        gameRestarted = true;
+        gameStarted = true;
+
         BallInfo.movePlayerAuto();
     }
 }

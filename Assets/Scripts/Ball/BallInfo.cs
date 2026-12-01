@@ -123,7 +123,7 @@ public class BallInfo : MonoBehaviour
         {
             bool xPressed;
             bool yPressed;
-            bool stickPressed;
+            bool leftStickPressed;
             bool gripPressed;
 
 			// pause menu
@@ -155,14 +155,14 @@ public class BallInfo : MonoBehaviour
                 yPressedLast = yPressed;
             }
 
-            if (leftHand.TryGetFeatureValue(CommonUsages.primary2DAxisClick, out stickPressed))
+            if (leftHand.TryGetFeatureValue(CommonUsages.primary2DAxisClick, out leftStickPressed))
             {
-                if (stickPressed && !leftStickPressedLast)
+                if (leftStickPressed && !leftStickPressedLast)
                 {
                     SwapBalls();
                     
                 }
-                leftStickPressedLast = stickPressed;
+                leftStickPressedLast = leftStickPressed;
             }
 
 			if (leftHand.TryGetFeatureValue(CommonUsages.gripButton, out gripPressed))

@@ -20,6 +20,7 @@ public class BallMove : MonoBehaviour
 
     // Estää uuden palautuksen tai pallon vaihdon siirron aikana.
     public static bool OutOfBounds = false;
+    public static bool IgnoreBoundsExit = false;
 
     //float maxSpeed = 100f;
 
@@ -139,8 +140,19 @@ public class BallMove : MonoBehaviour
 
     protected void OnTriggerExit(Collider other)
     {
+        if (IgnoreBoundsExit)
+            return;
+
         if (isActiveAndEnabled && !OutOfBounds && other.CompareTag("Bounds"))
         {
+            if (!MainMenu.gameStarted)
+            {
+                print("cant check bounds, game is off");
+                return;
+
+            }
+
+            print("ball out of bounds");
             OutOfBounds = true;
             StartCoroutine(ReturnToLastStop());
         }
@@ -149,13 +161,30 @@ public class BallMove : MonoBehaviour
     private IEnumerator ReturnToLastStop()
     {
         yield return new WaitForSeconds(1.5f);
+
+        if (!OutOfBounds)
+            yield break;
+
         yield return ResetPosition(currentBallPos);
+    }
+
+    public void IgnoreBoundsExitForMenuReset()
+    {
+        IgnoreBoundsExit = true;
+        StartCoroutine(AllowBoundsExitAfterMenuReset());
+    }
+
+    private IEnumerator AllowBoundsExitAfterMenuReset()
+    {
+        yield return new WaitForSecondsRealtime(0.2f);
+        IgnoreBoundsExit = false;
     }
 
     internal static IEnumerator ResetPosition(Vector3 position)
     {
         OutOfBounds = true;
         currentBallPos = position;
+        ballbody.isKinematic = false;
         ballbody.freezeRotation = true;
         ballbody.linearVelocity = Vector3.zero;
         ballbody.angularVelocity = Vector3.zero;
@@ -165,6 +194,9 @@ public class BallMove : MonoBehaviour
         ballStuck = false;
         playerMoved = false;
         yield return Hole.UnfreezeBall();
+        ballbody.isKinematic = false;
+        ballbody.freezeRotation = false;
+        OutOfBounds = false;
     }
 
 	public virtual void AddFriction()

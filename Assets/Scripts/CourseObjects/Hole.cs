@@ -49,9 +49,10 @@ public class Hole : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!completed && !BallMove.OutOfBounds && other.CompareTag("Ball"))
+
+        if (!BallMove.OutOfBounds && other.CompareTag("Ball"))
         {
-            completed = true;
+
             if (confetti != null)
                 confetti.Play();
             SoundFXManager.Instance.PlayRandomSoundFXClip(audioClips, transform, 0.2f);
