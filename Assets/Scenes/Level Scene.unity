@@ -1879,6 +1879,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   spinner: {fileID: 1898005900}
+  catlaugh: {fileID: 1692684822}
 --- !u!1001 &139094440
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7208,6 +7209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   spinner: {fileID: 1898005900}
+  catlaugh: {fileID: 1692684822}
 --- !u!65 &596568455
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19287,7 +19289,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1692684823
 Transform:
   m_ObjectHideFlags: 0

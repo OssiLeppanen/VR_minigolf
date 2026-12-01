@@ -251,9 +251,6 @@ public class BallInfo : MonoBehaviour
     {
         GameObject Player = GameObject.Find("Player");
 
-
-        Player.transform.rotation = BallMove.ballbody.transform.rotation;
-
         DisableClubCollider();
 
         if (leftSide)
@@ -279,8 +276,6 @@ public class BallInfo : MonoBehaviour
     public static void movePlayerAuto()
     {
         GameObject Player = GameObject.Find("Player");
-
-        Player.transform.rotation = BallMove.ballbody.transform.rotation;
 
         DisableClubCollider();
 
