@@ -84,9 +84,9 @@ public class MainMenu : MonoBehaviour
 
     private void Loadlevel1()
     {
-        BallInfo.CurrentLevel = 1;
+        BallInfo.CurrentLevel = 7;
 
-        GameObject Level_1 = GameObject.Find("Level_1");
+        GameObject Level_1 = GameObject.Find("Level_7");
 
 
         Vector3 StartingPoint = Level_1.transform.GetChild(0).position;

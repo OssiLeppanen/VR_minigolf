@@ -49,7 +49,7 @@ public class PauseMenu : MonoBehaviour
 
         MainMenu.gameStarted = false;
         // pos
-        Player.transform.position = new Vector3(4.85f, 8.09f, 56.39f);
+        Player.transform.position = new Vector3(4.85f, 8.09f, 42.8f);
 
     }
 
