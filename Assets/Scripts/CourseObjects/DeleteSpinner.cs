@@ -3,6 +3,7 @@ using UnityEngine;
 public class DeleteSpinner : MonoBehaviour
 {
     [SerializeField] private GameObject spinner;
+    [SerializeField] private GameObject catlaugh;
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Ball"))
@@ -10,6 +11,8 @@ public class DeleteSpinner : MonoBehaviour
             if (spinner == null)
                 return;
 
+
+            catlaugh.SetActive(true);
             spinner.SetActive(false);
         }
     }

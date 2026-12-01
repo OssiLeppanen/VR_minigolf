@@ -102,8 +102,9 @@ public class BallMove : MonoBehaviour
 
                 if (!playerMoved && MainMenu.gameStarted)
                 {
+                    // automove pois releasea varten, ei oo hyvä feature
                     print("pelaaja liikutettu");
-                    BallInfo.movePlayerAuto();
+                    //BallInfo.movePlayerAuto();
                     playerMoved = true;
                 }
 

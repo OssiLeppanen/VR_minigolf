@@ -262,6 +262,7 @@ public class BallInfo : MonoBehaviour
             Vector3 targetPos =
                 new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 2.3f, BallMove.ballbody.position.z + 0.5f);
 
+            Player.transform.position = targetPos;
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
         else
@@ -269,6 +270,7 @@ public class BallInfo : MonoBehaviour
             Vector3 targetPos =
                 new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 2.3f, BallMove.ballbody.position.z - 0.5f);
 
+            Player.transform.position = targetPos;
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
         
@@ -288,6 +290,7 @@ public class BallInfo : MonoBehaviour
             Vector3 targetPos =
                 new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 2.3f, BallMove.ballbody.position.z + 0.5f);
 
+            Player.transform.position = targetPos;
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
         else
@@ -295,6 +298,7 @@ public class BallInfo : MonoBehaviour
             Vector3 targetPos =
                 new Vector3(BallMove.ballbody.position.x, BallMove.ballbody.position.y + 2.3f, BallMove.ballbody.position.z - 0.5f);
 
+            Player.transform.position = targetPos;
             xrOrigin.MoveCameraToWorldLocation(targetPos);
         }
 
