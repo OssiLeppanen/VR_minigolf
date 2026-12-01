@@ -45,6 +45,7 @@ public class Hole : MonoBehaviour
         BallInfo.CurrentHits = 0;
         Transform startPoint = nextLevel.transform.GetChild(0);
         yield return BallMove.ResetPosition(startPoint.position + Vector3.up * 0.1f);
+        BallInfo.movePlayerAuto();
     }
 
     private void OnTriggerEnter(Collider other)
