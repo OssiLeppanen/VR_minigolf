@@ -2,6 +2,12 @@
 
 A team project built with Unity, C#, OpenXR and the XR Interaction Toolkit. Grip the club with one or both hands and line up your shot. 
 
+## Videos
+
+| [Gameplay](https://www.youtube.com/watch?v=1-RftztDcTo) | [Course Overview](https://www.youtube.com/watch?v=QkHTc2nW_us) |
+| :---: | :---: |
+| [![Watch VR Minigolf gameplay on YouTube](https://i.ytimg.com/vi/1-RftztDcTo/mqdefault.jpg)](https://www.youtube.com/watch?v=1-RftztDcTo) | [![Watch the course overview on YouTube](https://i.ytimg.com/vi/QkHTc2nW_us/mqdefault.jpg)](https://www.youtube.com/watch?v=QkHTc2nW_us) |
+
 ## My contributions (Ossi Leppänen)
 
 - Implemented [two-handed club grips](Assets/Scripts/Hands/XRTwoHandAttach.cs) with separate attachment points for each hand.
