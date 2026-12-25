@@ -1,6 +1,6 @@
 # VR Minigolf
 
-A team project built with Unity, C#, OpenXR and the XR Interaction Toolkit. Grip the club with both hands and line up your shot. A beach ball bounces across the course, while a puck slides along the ground.
+A team project built with Unity, C#, OpenXR and the XR Interaction Toolkit. Grip the club with one or both hands and line up your shot. 
 
 ## My contributions (Ossi Leppänen)
 
